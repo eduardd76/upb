@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 7: What is Reasoning - Reasoning Models</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="progress-bar" style="width: 31.8%"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    
+    <div class="page">
+        <header class="header">
+            <div class="header-title"><a href="index.html" style="color: var(--muted-foreground);"><i class="fas fa-home"></i></a><strong>Reasoning Models</strong></div>
+            <div class="slide-counter">7 / 22</div>
+        </header>
+        
+        <div class="content">
+            <h1 class="slide-title">What is "Reasoning" in LLMs?</h1>
+            <p class="slide-subtitle">Systematic problem decomposition with verifiable logic</p>
+            
+            <div class="card mb-8" style="border-color: hsla(192, 91%, 50%, 0.3);">
+                <p class="text-lg">
+                    <strong class="text-primary">Definition:</strong> The ability to decompose complex problems into steps, 
+                    maintain consistent logic chains, and arrive at verifiable solutions.
+                </p>
+            </div>
+            
+            <div class="table-container card mb-8">
+                <table>
+                    <thead>
+                        <tr><th>Standard Generation</th><th>Reasoning Behavior</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="text-muted">Direct answer from patterns</td><td class="text-primary">Explicit step-by-step breakdown</td></tr>
+                        <tr><td class="text-muted">Single forward pass</td><td class="text-primary">Chain-of-thought processing</td></tr>
+                        <tr><td class="text-muted">Memorized knowledge</td><td class="text-primary">Derived conclusions</td></tr>
+                        <tr><td class="text-muted">Fast, cheap</td><td class="text-primary">Slower, more compute-intensive</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="grid grid-4">
+                <div class="card text-center">
+                    <i class="fas fa-eye text-primary fa-lg mb-2"></i>
+                    <div class="font-semibold text-sm">Transparency</div>
+                    <div class="text-xs text-muted">Audit the reasoning process</div>
+                </div>
+                <div class="card text-center">
+                    <i class="fas fa-check-circle text-primary fa-lg mb-2"></i>
+                    <div class="font-semibold text-sm">Accuracy</div>
+                    <div class="text-xs text-muted">Catches errors in steps</div>
+                </div>
+                <div class="card text-center">
+                    <i class="fas fa-bolt text-primary fa-lg mb-2"></i>
+                    <div class="font-semibold text-sm">Generalization</div>
+                    <div class="text-xs text-muted">Works on novel problems</div>
+                </div>
+                <div class="card text-center">
+                    <i class="fas fa-clock text-primary fa-lg mb-2"></i>
+                    <div class="font-semibold text-sm">Trade-off</div>
+                    <div class="text-xs text-muted">More compute for better answers</div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="nav-footer">
+            <a href="slide-06.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous</a>
+            <a href="index.html" class="nav-btn"><i class="fas fa-th"></i> All Slides</a>
+            <a href="slide-08.html" class="nav-btn">Next <i class="fas fa-arrow-right"></i></a>
+        </nav>
+    </div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 6: Mixture of Experts - Reasoning Models</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="progress-bar" style="width: 27.3%"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    
+    <div class="page">
+        <header class="header">
+            <div class="header-title"><a href="index.html" style="color: var(--muted-foreground);"><i class="fas fa-home"></i></a><strong>LLM Foundations</strong></div>
+            <div class="slide-counter">6 / 22</div>
+        </header>
+        
+        <div class="content">
+            <h1 class="slide-title">Mixture of Experts (MoE)</h1>
+            <p class="slide-subtitle">Sparse activation enables massive scale with reasonable compute</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 class="font-semibold mb-6">Why MoE Matters</h3>
+                    
+                    <div class="card mb-4">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fas fa-microchip text-primary"></i>
+                            <span class="font-semibold">DeepSeek V3</span>
+                        </div>
+                        <p class="text-sm text-muted">
+                            <span class="text-primary font-mono text-lg">671B</span> parameters total, only 
+                            <span class="text-accent font-mono text-lg">37B</span> active per token
+                        </p>
+                    </div>
+                    
+                    <div class="card mb-4">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fas fa-dollar-sign text-accent"></i>
+                            <span class="font-semibold">Cost Reduction</span>
+                        </div>
+                        <p class="text-sm text-muted">
+                            Training cost: <span class="text-accent font-mono">~$5M</span> vs 
+                            <span class="text-destructive font-mono">$50-500M</span> for dense models
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fas fa-bolt" style="color: var(--chart-4);"></i>
+                            <span class="font-semibold">Deployment</span>
+                        </div>
+                        <p class="text-sm text-muted">Critical for resource-constrained environments like NOC systems</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h4 class="font-semibold mb-6 text-center">MoE Routing Visualization</h4>
+                    <div style="text-align: center;">
+                        <div class="badge mb-4">Input Token</div>
+                        <div style="width: 2px; height: 2rem; background: var(--primary); margin: 0 auto;"></div>
+                        <div class="card mb-4" style="display: inline-block; padding: 0.75rem 1.5rem;">
+                            <span class="text-sm font-semibold">Router Network</span>
+                            <p class="text-xs text-muted">Selects top-k experts</p>
+                        </div>
+                        <div class="grid grid-4 gap-2 mt-4">
+                            <div style="background: hsla(168, 76%, 42%, 0.2); border: 1px solid var(--accent); border-radius: 0.5rem; padding: 0.75rem; text-align: center;">
+                                <span class="text-xs">Expert 1</span>
+                                <div class="text-accent text-xs mt-1">Active</div>
+                            </div>
+                            <div style="background: hsla(168, 76%, 42%, 0.2); border: 1px solid var(--accent); border-radius: 0.5rem; padding: 0.75rem; text-align: center;">
+                                <span class="text-xs">Expert 2</span>
+                                <div class="text-accent text-xs mt-1">Active</div>
+                            </div>
+                            <div style="background: var(--muted); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.75rem; text-align: center; opacity: 0.5;">
+                                <span class="text-xs text-muted">Expert 3</span>
+                            </div>
+                            <div style="background: var(--muted); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.75rem; text-align: center; opacity: 0.5;">
+                                <span class="text-xs text-muted">Expert 4</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-4 mt-6 text-xs text-muted">
+                            <span class="flex items-center gap-2"><div style="width: 12px; height: 12px; border-radius: 4px; background: var(--accent);"></div> Selected (top-k=2)</span>
+                            <span class="flex items-center gap-2"><div style="width: 12px; height: 12px; border-radius: 4px; background: var(--muted);"></div> Inactive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="nav-footer">
+            <a href="slide-05.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous</a>
+            <a href="index.html" class="nav-btn"><i class="fas fa-th"></i> All Slides</a>
+            <a href="slide-07.html" class="nav-btn">Next <i class="fas fa-arrow-right"></i></a>
+        </nav>
+    </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 4: Transformer Architecture - Reasoning Models</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="progress-bar" style="width: 18.2%"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    
+    <div class="page">
+        <header class="header">
+            <div class="header-title"><a href="index.html" style="color: var(--muted-foreground);"><i class="fas fa-home"></i></a><strong>LLM Foundations</strong></div>
+            <div class="slide-counter">4 / 22</div>
+        </header>
+        
+        <div class="content">
+            <h1 class="slide-title">Transformer Architecture</h1>
+            <p class="slide-subtitle">The foundation of all modern LLMs</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 class="font-semibold mb-4">Key Components</h3>
+                    <ul style="list-style: none;" class="mb-6">
+                        <li class="flex items-start gap-3 mb-3"><div class="bullet bullet-primary"></div><span>Multi-head attention mechanism</span></li>
+                        <li class="flex items-start gap-3 mb-3"><div class="bullet bullet-primary"></div><span>Self-attention for long-range dependencies</span></li>
+                        <li class="flex items-start gap-3 mb-3"><div class="bullet bullet-primary"></div><span>Positional encoding for sequence order</span></li>
+                        <li class="flex items-start gap-3"><div class="bullet bullet-primary"></div><span>Feed-forward networks</span></li>
+                    </ul>
+                    
+                    <div class="highlight-box highlight-secondary">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-lightbulb text-secondary"></i>
+                            <div>
+                                <p class="font-semibold text-sm">Key Discussion Points</p>
+                                <ul class="text-sm text-muted mt-2" style="list-style: none;">
+                                    <li>• Self-attention enables long-range dependencies crucial for reasoning</li>
+                                    <li>• Multi-head attention allows parallel processing</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dot code-dot-red"></div>
+                            <div class="code-dot code-dot-yellow"></div>
+                            <div class="code-dot code-dot-green"></div>
+                            <span class="code-title">transformer.py</span>
+                        </div>
+                        <div class="code-content">
+<pre><span class="kw">class</span> <span class="cls">MultiHeadAttention</span>(<span class="cls">nn.Module</span>):
+    <span class="str">"""Foundation of LLM reasoning"""</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, d_model, num_heads):
+        <span class="fn">super</span>().__init__()
+        <span class="kw">self</span>.d_model = d_model
+        <span class="kw">self</span>.num_heads = num_heads
+        
+        <span class="cmt"># Query, Key, Value projections</span>
+        <span class="kw">self</span>.qkv_proj = <span class="cls">nn</span>.<span class="fn">Linear</span>(d_model, <span class="num">3</span> * d_model)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(<span class="kw">self</span>, x):
+        <span class="cmt"># Scaled dot-product attention</span>
+        scores = <span class="cls">torch</span>.<span class="fn">matmul</span>(q, k.<span class="fn">transpose</span>(<span class="num">-2</span>, <span class="num">-1</span>))
+        attn_weights = <span class="cls">torch</span>.<span class="fn">softmax</span>(scores, dim=<span class="num">-1</span>)
+        <span class="kw">return</span> <span class="kw">self</span>.<span class="fn">out_proj</span>(context)</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="nav-footer">
+            <a href="slide-03.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous</a>
+            <a href="index.html" class="nav-btn"><i class="fas fa-th"></i> All Slides</a>
+            <a href="slide-05.html" class="nav-btn">Next <i class="fas fa-arrow-right"></i></a>
+        </nav>
+    </div>
+</body>
+</html>
