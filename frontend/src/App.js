@@ -52,15 +52,27 @@ const slides = [
   { id: 10, title: 'RLVR Paradigm', component: RLVRSlide, section: 'training', icon: Code2 },
   { id: 11, title: 'GRPO Algorithm', component: GRPOSlide, section: 'training', icon: Code2 },
   { id: 12, title: 'Inference Compute', component: InferenceComputeSlide, section: 'training', icon: Code2 },
-  { id: 13, title: 'NOC Applications', component: NOCApplicationsSlide, section: 'applications', icon: Rocket },
-  { id: 14, title: 'Config Generation', component: ConfigGenerationSlide, section: 'applications', icon: Rocket },
-  { id: 15, title: 'Limitations', component: LimitationsSlide, section: 'future', icon: Lightbulb },
-  { id: 16, title: 'Future Directions', component: FutureDirectionsSlide, section: 'future', icon: Lightbulb },
-  { id: 17, title: 'Deployment Roadmap', component: DeploymentSlide, section: 'future', icon: Lightbulb },
-  { id: 18, title: 'Hands-On Exercise', component: HandsOnSlide, section: 'practice', icon: FlaskConical },
-  { id: 19, title: 'Key Takeaways', component: KeyTakeawaysSlide, section: 'conclusion', icon: GraduationCap },
-  { id: 20, title: 'Resources', component: ResourcesSlide, section: 'conclusion', icon: ExternalLink },
-  { id: 21, title: 'Thank You', component: ThankYouSlide, section: 'conclusion', icon: GraduationCap },
+  // Vendor Comparison Section
+  { id: 13, title: 'Industry CoT Overview', component: VendorComparisonSlide, section: 'vendors', icon: Target },
+  { id: 14, title: 'DeepSeek Approach', component: DeepSeekApproachSlide, section: 'vendors', icon: Target },
+  { id: 15, title: 'OpenAI Approach', component: OpenAIApproachSlide, section: 'vendors', icon: Target },
+  { id: 16, title: 'Other Vendors', component: OtherVendorsSlide, section: 'vendors', icon: Target },
+  { id: 17, title: 'Vendor Comparison', component: ComparisonTableSlide, section: 'vendors', icon: Target },
+  // CoT Evolution Section
+  { id: 18, title: 'CoT Evolution', component: CoTPretrainingSlide, section: 'evolution', icon: Brain },
+  { id: 19, title: 'The Aha Moment', component: AhaMomentSlide, section: 'evolution', icon: Lightbulb },
+  // Applications
+  { id: 20, title: 'NOC Applications', component: NOCApplicationsSlide, section: 'applications', icon: Rocket },
+  { id: 21, title: 'Config Generation', component: ConfigGenerationSlide, section: 'applications', icon: Rocket },
+  // Future & Challenges
+  { id: 22, title: 'Limitations', component: LimitationsSlide, section: 'future', icon: Lightbulb },
+  { id: 23, title: 'Future Directions', component: FutureDirectionsSlide, section: 'future', icon: Lightbulb },
+  { id: 24, title: 'Deployment Roadmap', component: DeploymentSlide, section: 'future', icon: Lightbulb },
+  // Practice & Conclusion
+  { id: 25, title: 'Hands-On Exercise', component: HandsOnSlide, section: 'practice', icon: FlaskConical },
+  { id: 26, title: 'Key Takeaways', component: KeyTakeawaysSlide, section: 'conclusion', icon: GraduationCap },
+  { id: 27, title: 'Resources', component: ResourcesSlide, section: 'conclusion', icon: ExternalLink },
+  { id: 28, title: 'Thank You', component: ThankYouSlide, section: 'conclusion', icon: GraduationCap },
 ];
 
 const sections = [
@@ -68,10 +80,12 @@ const sections = [
   { id: 'foundations', label: 'LLM Foundations', color: 'secondary' },
   { id: 'reasoning', label: 'Reasoning Models', color: 'accent' },
   { id: 'training', label: 'Training', color: 'chart-4' },
-  { id: 'applications', label: 'Applications', color: 'chart-5' },
-  { id: 'future', label: 'Future & Challenges', color: 'chart-1' },
-  { id: 'practice', label: 'Practice', color: 'chart-2' },
-  { id: 'conclusion', label: 'Conclusion', color: 'chart-3' },
+  { id: 'vendors', label: 'Vendor Approaches', color: 'chart-5' },
+  { id: 'evolution', label: 'CoT Evolution', color: 'chart-1' },
+  { id: 'applications', label: 'Applications', color: 'chart-2' },
+  { id: 'future', label: 'Future & Challenges', color: 'chart-3' },
+  { id: 'practice', label: 'Practice', color: 'primary' },
+  { id: 'conclusion', label: 'Conclusion', color: 'secondary' },
 ];
 
 function App() {
