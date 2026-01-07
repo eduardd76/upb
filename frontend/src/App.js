@@ -65,21 +65,28 @@ const slides = [
   { id: 15, title: 'OpenAI Approach', component: OpenAIApproachSlide, section: 'vendors', icon: Target },
   { id: 16, title: 'Other Vendors', component: OtherVendorsSlide, section: 'vendors', icon: Target },
   { id: 17, title: 'Vendor Comparison', component: ComparisonTableSlide, section: 'vendors', icon: Target },
+  // DeepSeek Deep Dive Section
+  { id: 18, title: 'R1-Zero: Proof of Concept', component: R1ZeroSlide, section: 'deepseek', icon: Brain },
+  { id: 19, title: 'R1: 4-Stage Pipeline', component: FourStagePipelineSlide, section: 'deepseek', icon: Code2 },
+  { id: 20, title: 'The Aha Moment', component: AhaMomentSlide, section: 'deepseek', icon: Lightbulb },
+  { id: 21, title: 'Distillation Results', component: DistillationSlide, section: 'deepseek', icon: Target },
+  { id: 22, title: 'Model Family Evolution', component: ModelFamilySlide, section: 'deepseek', icon: BookOpen },
+  { id: 23, title: 'What Didn\'t Work', component: WhatDidntWorkSlide, section: 'deepseek', icon: Lightbulb },
   // CoT Evolution Section
-  { id: 18, title: 'CoT Evolution', component: CoTPretrainingSlide, section: 'evolution', icon: Brain },
-  { id: 19, title: 'The Aha Moment', component: AhaMomentSlide, section: 'evolution', icon: Lightbulb },
+  { id: 24, title: 'CoT Evolution', component: CoTPretrainingSlide, section: 'evolution', icon: Brain },
   // Applications
-  { id: 20, title: 'NOC Applications', component: NOCApplicationsSlide, section: 'applications', icon: Rocket },
-  { id: 21, title: 'Config Generation', component: ConfigGenerationSlide, section: 'applications', icon: Rocket },
+  { id: 25, title: 'NOC Applications', component: NOCApplicationsSlide, section: 'applications', icon: Rocket },
+  { id: 26, title: 'Config Generation', component: ConfigGenerationSlide, section: 'applications', icon: Rocket },
   // Future & Challenges
-  { id: 22, title: 'Limitations', component: LimitationsSlide, section: 'future', icon: Lightbulb },
-  { id: 23, title: 'Future Directions', component: FutureDirectionsSlide, section: 'future', icon: Lightbulb },
-  { id: 24, title: 'Deployment Roadmap', component: DeploymentSlide, section: 'future', icon: Lightbulb },
+  { id: 27, title: 'Limitations', component: LimitationsSlide, section: 'future', icon: Lightbulb },
+  { id: 28, title: 'Future Directions', component: FutureDirectionsSlide, section: 'future', icon: Lightbulb },
+  { id: 29, title: 'Deployment Roadmap', component: DeploymentSlide, section: 'future', icon: Lightbulb },
   // Practice & Conclusion
-  { id: 25, title: 'Hands-On Exercise', component: HandsOnSlide, section: 'practice', icon: FlaskConical },
-  { id: 26, title: 'Key Takeaways', component: KeyTakeawaysSlide, section: 'conclusion', icon: GraduationCap },
-  { id: 27, title: 'Resources', component: ResourcesSlide, section: 'conclusion', icon: ExternalLink },
-  { id: 28, title: 'Thank You', component: ThankYouSlide, section: 'conclusion', icon: GraduationCap },
+  { id: 30, title: 'Hands-On Exercise', component: HandsOnSlide, section: 'practice', icon: FlaskConical },
+  { id: 31, title: 'Key Takeaways', component: KeyTakeawaysSlide, section: 'conclusion', icon: GraduationCap },
+  { id: 32, title: 'Paper References', component: PaperReferencesSlide, section: 'conclusion', icon: ExternalLink },
+  { id: 33, title: 'Resources', component: ResourcesSlide, section: 'conclusion', icon: ExternalLink },
+  { id: 34, title: 'Thank You', component: ThankYouSlide, section: 'conclusion', icon: GraduationCap },
 ];
 
 const sections = [
@@ -88,11 +95,12 @@ const sections = [
   { id: 'reasoning', label: 'Reasoning Models', color: 'accent' },
   { id: 'training', label: 'Training', color: 'chart-4' },
   { id: 'vendors', label: 'Vendor Approaches', color: 'chart-5' },
+  { id: 'deepseek', label: 'DeepSeek Deep Dive', color: 'primary' },
   { id: 'evolution', label: 'CoT Evolution', color: 'chart-1' },
   { id: 'applications', label: 'Applications', color: 'chart-2' },
   { id: 'future', label: 'Future & Challenges', color: 'chart-3' },
-  { id: 'practice', label: 'Practice', color: 'primary' },
-  { id: 'conclusion', label: 'Conclusion', color: 'secondary' },
+  { id: 'practice', label: 'Practice', color: 'secondary' },
+  { id: 'conclusion', label: 'Conclusion', color: 'accent' },
 ];
 
 function App() {
