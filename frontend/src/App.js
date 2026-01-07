@@ -24,6 +24,12 @@ import DeepSeekApproachSlide from './slides/DeepSeekApproachSlide';
 import OpenAIApproachSlide from './slides/OpenAIApproachSlide';
 import OtherVendorsSlide from './slides/OtherVendorsSlide';
 import ComparisonTableSlide from './slides/ComparisonTableSlide';
+// DeepSeek Deep Dive Slides
+import R1ZeroSlide from './slides/R1ZeroSlide';
+import FourStagePipelineSlide from './slides/FourStagePipelineSlide';
+import DistillationSlide from './slides/DistillationSlide';
+import ModelFamilySlide from './slides/ModelFamilySlide';
+import WhatDidntWorkSlide from './slides/WhatDidntWorkSlide';
 // CoT Evolution Slides
 import CoTPretrainingSlide from './slides/CoTPretrainingSlide';
 import AhaMomentSlide from './slides/AhaMomentSlide';
@@ -36,6 +42,7 @@ import DeploymentSlide from './slides/DeploymentSlide';
 import HandsOnSlide from './slides/HandsOnSlide';
 import KeyTakeawaysSlide from './slides/KeyTakeawaysSlide';
 import ResourcesSlide from './slides/ResourcesSlide';
+import PaperReferencesSlide from './slides/PaperReferencesSlide';
 import ThankYouSlide from './slides/ThankYouSlide';
 
 const slides = [
