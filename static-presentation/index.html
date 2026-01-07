@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reasoning Models - From LLM Foundations to NOC Automation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" style="width: 4.5%"></div>
+    
+    <!-- Background Effects -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" aria-label="Open menu">
+                <i class="fas fa-bars fa-lg"></i>
+            </button>
+            <div class="section-label">
+                <span>Section</span>
+                <strong>Introduction</strong>
+            </div>
+        </div>
+        <div class="slide-counter">1 / 22</div>
+    </header>
+    
+    <!-- Sidebar Menu -->
+    <div class="sidebar-overlay"></div>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="font-size: 1.125rem;">Slides</h2>
+            <button class="close-btn menu-btn" aria-label="Close menu">
+                <i class="fas fa-times fa-lg"></i>
+            </button>
+        </div>
+        <div class="sidebar-content">
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Introduction</div>
+                <button class="sidebar-item active"><i class="fas fa-home"></i> Cover</button>
+                <button class="sidebar-item"><i class="fas fa-bullseye"></i> Learning Objectives</button>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">LLM Foundations</div>
+                <button class="sidebar-item"><i class="fas fa-book"></i> LLM Foundations</button>
+                <button class="sidebar-item"><i class="fas fa-book"></i> Transformer Architecture</button>
+                <button class="sidebar-item"><i class="fas fa-book"></i> Training Pipeline</button>
+                <button class="sidebar-item"><i class="fas fa-book"></i> Mixture of Experts</button>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Reasoning Models</div>
+                <button class="sidebar-item"><i class="fas fa-brain"></i> What is Reasoning?</button>
+                <button class="sidebar-item"><i class="fas fa-brain"></i> Chain-of-Thought</button>
+                <button class="sidebar-item"><i class="fas fa-brain"></i> Self-Consistency</button>
+                <button class="sidebar-item"><i class="fas fa-brain"></i> Tree-of-Thoughts</button>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Training</div>
+                <button class="sidebar-item"><i class="fas fa-code"></i> RLVR Paradigm</button>
+                <button class="sidebar-item"><i class="fas fa-code"></i> GRPO Algorithm</button>
+                <button class="sidebar-item"><i class="fas fa-code"></i> Inference Compute</button>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Applications</div>
+                <button class="sidebar-item"><i class="fas fa-rocket"></i> NOC Applications</button>
+                <button class="sidebar-item"><i class="fas fa-rocket"></i> Config Generation</button>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Future & Challenges</div>
+                <button class="sidebar-item"><i class="fas fa-lightbulb"></i> Limitations</button>
+                <button class="sidebar-item"><i class="fas fa-lightbulb"></i> Future Directions</button>
+                <button class="sidebar-item"><i class="fas fa-lightbulb"></i> Deployment Roadmap</button>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Practice</div>
+                <button class="sidebar-item"><i class="fas fa-flask"></i> Hands-On Exercise</button>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Conclusion</div>
+                <button class="sidebar-item"><i class="fas fa-graduation-cap"></i> Key Takeaways</button>
+                <button class="sidebar-item"><i class="fas fa-external-link-alt"></i> Resources</button>
+                <button class="sidebar-item"><i class="fas fa-graduation-cap"></i> Thank You</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SLIDE 1: Title -->
+    <section class="slide active slide-centered">
+        <div class="slide-content" style="max-width: 900px; text-align: center;">
+            <div class="glow-blob float-animation" style="width: 300px; height: 300px; background: var(--gradient-primary); top: 20%; left: 20%;"></div>
+            <div class="glow-blob float-animation" style="width: 400px; height: 400px; background: var(--gradient-primary); bottom: 20%; right: 20%; animation-delay: 1s;"></div>
+            
+            <div class="flex justify-center gap-4 mb-6">
+                <div class="icon-box icon-box-primary"><i class="fas fa-brain fa-lg"></i></div>
+                <div class="icon-box icon-box-secondary"><i class="fas fa-microchip fa-lg"></i></div>
+                <div class="icon-box icon-box-accent"><i class="fas fa-network-wired fa-lg"></i></div>
+            </div>
+            
+            <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem;">
+                <span>Reasoning Models</span><br>
+                <span class="text-gradient">From LLM Foundations to NOC Automation</span>
+            </h1>
+            
+            <p class="text-lg text-muted mb-8">Master-Level Course • Politehnica Bucharest</p>
+            
+            <div class="flex justify-center flex-wrap gap-4 mb-8">
+                <span class="badge"><i class="fas fa-bolt"></i> 2 Hours</span>
+                <span class="badge badge-secondary">22 Slides</span>
+                <span class="badge badge-accent">Hands-On Labs</span>
+            </div>
+            
+            <div class="flex justify-center items-center gap-3 text-sm text-muted">
+                <span>Use</span>
+                <span class="kbd">←</span>
+                <span class="kbd">→</span>
+                <span>or swipe to navigate</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 2: Learning Objectives -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Learning Objectives</h1>
+            <p class="slide-subtitle">By the end of this lecture, you will be able to:</p>
+            
+            <div class="flex flex-col gap-4">
+                <div class="card card-hover flex items-start gap-4">
+                    <div class="icon-box icon-box-primary"><i class="fas fa-book"></i></div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-accent"></i>
+                        <span>Explain the architecture and training of modern LLMs</span>
+                    </div>
+                </div>
+                
+                <div class="card card-hover flex items-start gap-4">
+                    <div class="icon-box icon-box-secondary"><i class="fas fa-brain"></i></div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-accent"></i>
+                        <span>Understand how reasoning capabilities emerge in language models</span>
+                    </div>
+                </div>
+                
+                <div class="card card-hover flex items-start gap-4">
+                    <div class="icon-box icon-box-accent"><i class="fas fa-code"></i></div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-accent"></i>
+                        <span>Implement basic reasoning chains for problem-solving</span>
+                    </div>
+                </div>
+                
+                <div class="card card-hover flex items-start gap-4">
+                    <div class="icon-box" style="background: hsla(45, 93%, 58%, 0.1); border: 1px solid hsla(45, 93%, 58%, 0.2); color: var(--chart-4);">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-accent"></i>
+                        <span>Apply reasoning models to NOC automation scenarios</span>
+                    </div>
+                </div>
+                
+                <div class="card card-hover flex items-start gap-4">
+                    <div class="icon-box" style="background: hsla(340, 82%, 62%, 0.1); border: 1px solid hsla(340, 82%, 62%, 0.2); color: var(--chart-5);">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check text-accent"></i>
+                        <span>Critically evaluate reasoning model performance and limitations</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 3: LLM Foundations -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Section 1: LLM Foundations</h1>
+            <p class="slide-subtitle">Understanding the building blocks of modern language models</p>
+            
+            <span class="badge mb-6">30 minutes</span>
+            
+            <div class="grid grid-3">
+                <div class="card card-hover">
+                    <div class="icon-box icon-box-primary mb-4"><i class="fas fa-layer-group fa-lg"></i></div>
+                    <h3 class="font-semibold mb-2">Transformer Architecture</h3>
+                    <p class="text-sm text-muted mb-4">Multi-head attention, self-attention mechanisms, positional encoding</p>
+                    <span class="text-xs text-muted">Duration: 10 min</span>
+                </div>
+                
+                <div class="card card-hover">
+                    <div class="icon-box icon-box-secondary mb-4"><i class="fas fa-clock fa-lg"></i></div>
+                    <h3 class="font-semibold mb-2">Training Pipeline Evolution</h3>
+                    <p class="text-sm text-muted mb-4">Pre-training → Instruction Tuning → RLHF → RLVR</p>
+                    <span class="text-xs text-muted">Duration: 10 min</span>
+                </div>
+                
+                <div class="card card-hover">
+                    <div class="icon-box icon-box-accent mb-4"><i class="fas fa-microchip fa-lg"></i></div>
+                    <h3 class="font-semibold mb-2">Mixture of Experts (MoE)</h3>
+                    <p class="text-sm text-muted mb-4">Sparse activation for efficient large-scale models</p>
+                    <span class="text-xs text-muted">Duration: 10 min</span>
+                </div>
+            </div>
+            
+            <div class="highlight-box highlight-primary">
+                <p class="text-sm"><strong class="text-primary">Key Takeaway:</strong> Modern LLMs balance scale with efficiency through sparse activation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: Transformer Architecture -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Transformer Architecture</h1>
+            <p class="slide-subtitle">The foundation of all modern LLMs</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 class="font-semibold mb-4">Key Components</h3>
+                    <ul class="feature-list mb-6">
+                        <li><div class="bullet bullet-primary"></div><span>Multi-head attention mechanism</span></li>
+                        <li><div class="bullet bullet-primary"></div><span>Self-attention for long-range dependencies</span></li>
+                        <li><div class="bullet bullet-primary"></div><span>Positional encoding for sequence order</span></li>
+                        <li><div class="bullet bullet-primary"></div><span>Feed-forward networks</span></li>
+                    </ul>
+                    
+                    <div class="highlight-box highlight-secondary">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-lightbulb text-secondary"></i>
+                            <div>
+                                <p class="font-medium text-sm">Key Discussion Points</p>
+                                <ul class="text-sm text-muted mt-2">
+                                    <li>• Self-attention enables long-range dependencies crucial for reasoning</li>
+                                    <li>• Multi-head attention allows parallel processing</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dot code-dot-red"></div>
+                            <div class="code-dot code-dot-yellow"></div>
+                            <div class="code-dot code-dot-green"></div>
+                            <span class="code-title">transformer.py</span>
+                        </div>
+                        <div class="code-content">
+<pre><span class="kw">class</span> <span class="cls">MultiHeadAttention</span>(<span class="cls">nn.Module</span>):
+    <span class="str">"""Foundation of LLM reasoning"""</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, d_model, num_heads):
+        <span class="fn">super</span>().__init__()
+        <span class="kw">self</span>.d_model = d_model
+        <span class="kw">self</span>.num_heads = num_heads
+        
+        <span class="cmt"># Query, Key, Value projections</span>
+        <span class="kw">self</span>.qkv_proj = <span class="cls">nn</span>.<span class="fn">Linear</span>(d_model, <span class="num">3</span> * d_model)
+
+    <span class="kw">def</span> <span class="fn">forward</span>(<span class="kw">self</span>, x):
+        <span class="cmt"># Scaled dot-product attention</span>
+        scores = <span class="cls">torch</span>.<span class="fn">matmul</span>(q, k.<span class="fn">transpose</span>(<span class="num">-2</span>, <span class="num">-1</span>))
+        attn_weights = <span class="cls">torch</span>.<span class="fn">softmax</span>(scores, dim=<span class="num">-1</span>)
+        <span class="kw">return</span> <span class="kw">self</span>.<span class="fn">out_proj</span>(context)</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: Training Pipeline -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Training Pipeline Evolution</h1>
+            <p class="slide-subtitle">The evolution from base models to reasoning capabilities</p>
+            
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-8">
+                <div class="card" style="padding: 1rem 1.5rem; text-align: center;">
+                    <div class="font-semibold">Pre-training</div>
+                    <div class="text-xs text-muted">Next Token Prediction</div>
+                </div>
+                <i class="fas fa-arrow-right text-muted"></i>
+                <div class="card" style="padding: 1rem 1.5rem; text-align: center;">
+                    <div class="font-semibold">Instruction Tuning</div>
+                    <div class="text-xs text-muted">Follow Instructions</div>
+                </div>
+                <i class="fas fa-arrow-right text-muted"></i>
+                <div class="card" style="padding: 1rem 1.5rem; text-align: center;">
+                    <div class="font-semibold">RLHF</div>
+                    <div class="text-xs text-muted">Human Alignment</div>
+                </div>
+                <i class="fas fa-arrow-right text-muted"></i>
+                <div class="card" style="padding: 1rem 1.5rem; text-align: center; border-color: var(--accent);">
+                    <div class="font-semibold text-accent">RLVR</div>
+                    <div class="text-xs text-muted">Reasoning Emergence</div>
+                </div>
+            </div>
+            
+            <div class="table-container card mb-6">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Data Type</th>
+                            <th>Scale</th>
+                            <th>Output</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-medium">Pre-training</td>
+                            <td class="text-muted">Raw text</td>
+                            <td class="text-muted">Billions of tokens</td>
+                            <td class="text-muted">Base model</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">SFT</td>
+                            <td class="text-muted">Instruction pairs</td>
+                            <td class="text-muted">10K-100K</td>
+                            <td class="text-muted">Assistant</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">RLHF</td>
+                            <td class="text-muted">Human preferences</td>
+                            <td class="text-muted">10K-50K</td>
+                            <td class="text-muted">Aligned model</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium text-accent">RLVR</td>
+                            <td class="text-muted">Verifiable problems</td>
+                            <td class="text-muted">Millions</td>
+                            <td class="text-accent">Reasoning model</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="highlight-box highlight-accent">
+                <div class="flex items-start gap-4">
+                    <i class="fas fa-star text-accent"></i>
+                    <div>
+                        <p class="font-semibold">2025 Breakthrough</p>
+                        <p class="text-sm text-muted"><strong class="text-accent">DeepSeek R1</strong> demonstrated that reasoning emerges from RL on verifiable tasks, <span class="text-foreground">NOT just from scaling model size.</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: Mixture of Experts -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Mixture of Experts (MoE)</h1>
+            <p class="slide-subtitle">Sparse activation enables massive scale with reasonable compute</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 class="font-semibold mb-6">Why MoE Matters</h3>
+                    
+                    <div class="card mb-4">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fas fa-microchip text-primary"></i>
+                            <span class="font-semibold">DeepSeek V3</span>
+                        </div>
+                        <p class="text-sm text-muted">
+                            <span class="text-primary font-mono text-lg">671B</span> parameters total, only 
+                            <span class="text-accent font-mono text-lg">37B</span> active per token
+                        </p>
+                    </div>
+                    
+                    <div class="card mb-4">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fas fa-dollar-sign text-accent"></i>
+                            <span class="font-semibold">Cost Reduction</span>
+                        </div>
+                        <p class="text-sm text-muted">
+                            Training cost: <span class="text-accent font-mono">~$5M</span> vs 
+                            <span class="text-destructive font-mono">$50-500M</span> for dense models
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fas fa-bolt text-chart-4"></i>
+                            <span class="font-semibold">Deployment</span>
+                        </div>
+                        <p class="text-sm text-muted">Critical for resource-constrained environments like NOC systems</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h4 class="font-semibold mb-6 text-center">MoE Routing</h4>
+                    
+                    <div style="text-align: center;">
+                        <div class="badge mb-4">Input Token</div>
+                        <div style="width: 2px; height: 2rem; background: var(--primary); margin: 0 auto;"></div>
+                        
+                        <div class="card mb-4" style="display: inline-block; padding: 0.75rem 1.5rem;">
+                            <span class="text-sm font-medium">Router Network</span>
+                            <p class="text-xs text-muted">Selects top-k experts</p>
+                        </div>
+                        
+                        <div class="grid grid-4 gap-2 mt-4">
+                            <div class="p-3" style="background: hsla(168, 76%, 42%, 0.2); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem; text-align: center;">
+                                <span class="text-xs">Expert 1</span>
+                                <div class="text-accent text-xs mt-1">Active</div>
+                            </div>
+                            <div class="p-3" style="background: hsla(168, 76%, 42%, 0.2); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem; text-align: center;">
+                                <span class="text-xs">Expert 2</span>
+                                <div class="text-accent text-xs mt-1">Active</div>
+                            </div>
+                            <div class="p-3" style="background: var(--muted); border: 1px solid var(--border); border-radius: 0.5rem; text-align: center; opacity: 0.5;">
+                                <span class="text-xs text-muted">Expert 3</span>
+                            </div>
+                            <div class="p-3" style="background: var(--muted); border: 1px solid var(--border); border-radius: 0.5rem; text-align: center; opacity: 0.5;">
+                                <span class="text-xs text-muted">Expert 4</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-center gap-4 mt-6 text-xs text-muted">
+                            <span class="flex items-center gap-2"><div style="width: 12px; height: 12px; border-radius: 4px; background: var(--accent);"></div> Selected (top-k=2)</span>
+                            <span class="flex items-center gap-2"><div style="width: 12px; height: 12px; border-radius: 4px; background: var(--muted);"></div> Inactive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: What is Reasoning -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">What is "Reasoning" in LLMs?</h1>
+            <p class="slide-subtitle">Systematic problem decomposition with verifiable logic</p>
+            
+            <div class="card mb-8" style="border-color: hsla(192, 91%, 50%, 0.3);">
+                <p class="text-lg">
+                    <strong class="text-primary">Definition:</strong> The ability to decompose complex problems into steps, 
+                    maintain consistent logic chains, and arrive at verifiable solutions.
+                </p>
+            </div>
+            
+            <div class="table-container card mb-8">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Standard Generation</th>
+                            <th>Reasoning Behavior</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="text-muted">Direct answer from patterns</td><td class="text-primary">Explicit step-by-step breakdown</td></tr>
+                        <tr><td class="text-muted">Single forward pass</td><td class="text-primary">Chain-of-thought processing</td></tr>
+                        <tr><td class="text-muted">Memorized knowledge</td><td class="text-primary">Derived conclusions</td></tr>
+                        <tr><td class="text-muted">Fast, cheap</td><td class="text-primary">Slower, more compute-intensive</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="grid grid-4">
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-eye text-primary fa-lg mb-2"></i>
+                    <div class="font-semibold text-sm">Transparency</div>
+                    <div class="text-xs text-muted">Audit the reasoning process</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-check-circle text-primary fa-lg mb-2"></i>
+                    <div class="font-semibold text-sm">Accuracy</div>
+                    <div class="text-xs text-muted">Catches errors in steps</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-bolt text-primary fa-lg mb-2"></i>
+                    <div class="font-semibold text-sm">Generalization</div>
+                    <div class="text-xs text-muted">Works on novel problems</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-clock text-primary fa-lg mb-2"></i>
+                    <div class="font-semibold text-sm">Trade-off</div>
+                    <div class="text-xs text-muted">More compute for better answers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 8: Chain-of-Thought -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Chain-of-Thought (CoT) Prompting</h1>
+            <p class="slide-subtitle">Breaking down problems into explicit reasoning steps</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dot code-dot-red"></div>
+                            <div class="code-dot code-dot-yellow"></div>
+                            <div class="code-dot code-dot-green"></div>
+                            <span class="code-title">cot_prompting.py</span>
+                        </div>
+                        <div class="code-content">
+<pre><span class="kw">def</span> <span class="fn">chain_of_thought_prompt</span>(question):
+    <span class="kw">return</span> <span class="str">f"""Question: {question}
+
+Let's solve this step by step:
+1. Identify what we know
+2. Determine what we need to find
+3. Apply relevant principles
+4. Calculate or derive the answer
+5. Verify the solution
+
+Solution:"""</span></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Example: Subnet Calculation</h3>
+                    
+                    <div class="card">
+                        <div class="mb-4">
+                            <span class="badge">Question</span>
+                            <p class="mt-2">How many usable IPs in 192.168.1.0/26?</p>
+                        </div>
+                        
+                        <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
+                            <span class="badge badge-secondary">CoT Response</span>
+                            <div class="mt-3 text-sm" style="line-height: 1.8;">
+                                <p class="text-muted"><span class="text-primary">1.</span> /26 = 26 network bits, 6 host bits (32-26=6)</p>
+                                <p class="text-muted"><span class="text-primary">2.</span> Total addresses = 2^6 = <span class="text-foreground">64</span></p>
+                                <p class="text-muted"><span class="text-primary">3.</span> Usable = 64 - 2 = <span class="text-accent">62</span></p>
+                                <p class="text-muted"><span class="text-primary">4.</span> Network: .0, Broadcast: .63</p>
+                                <p class="text-muted"><span class="text-primary">5.</span> Range: .1 to .62 ✓</p>
+                            </div>
+                            
+                            <div class="highlight-box highlight-accent mt-4" style="margin: 1rem 0 0 0;">
+                                <span class="font-semibold text-accent">Answer: 62 usable IP addresses</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-3 mt-6">
+                <div class="card" style="text-align: center;">
+                    <div class="font-semibold text-primary">Transparency</div>
+                    <div class="text-sm text-muted">Audit the reasoning process</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div class="font-semibold text-primary">Accuracy</div>
+                    <div class="text-sm text-muted">Catches errors in intermediate steps</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div class="font-semibold text-primary">Generalization</div>
+                    <div class="text-sm text-muted">Works on novel problems</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 9: Self-Consistency -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Self-Consistency</h1>
+            <p class="slide-subtitle">Generate multiple reasoning paths and vote on the answer</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 class="font-semibold mb-4">Technique</h3>
+                    
+                    <div class="card mb-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-code-branch text-primary"></i>
+                            <div>
+                                <p class="font-medium">Multiple Reasoning Paths</p>
+                                <p class="text-sm text-muted">Generate 5+ different reasoning chains with temperature sampling</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card mb-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-vote-yea text-secondary"></i>
+                            <div>
+                                <p class="font-medium">Vote on Answer</p>
+                                <p class="text-sm text-muted">Select the most consistent answer across paths</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-chart-bar text-accent"></i>
+                            <div>
+                                <p class="font-medium">Confidence Score</p>
+                                <p class="text-sm text-muted">Agreement ratio indicates reliability</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-box highlight-chart-4">
+                        <p class="text-sm"><strong class="text-chart-4">Trade-off:</strong> Higher accuracy vs. 5x compute cost</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h4 class="font-semibold mb-4">NOC Incident Analysis</h4>
+                    
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center justify-between p-3" style="background: hsla(168, 76%, 42%, 0.1); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem;">
+                            <span class="text-sm"><span class="text-muted">Path 1:</span> Network interface errors</span>
+                            <span class="text-accent">✓</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3" style="background: var(--muted); border: 1px solid var(--border); border-radius: 0.5rem;">
+                            <span class="text-sm text-muted"><span>Path 2:</span> Network connectivity issue</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3" style="background: hsla(168, 76%, 42%, 0.1); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem;">
+                            <span class="text-sm"><span class="text-muted">Path 3:</span> Network interface errors</span>
+                            <span class="text-accent">✓</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3" style="background: hsla(168, 76%, 42%, 0.1); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem;">
+                            <span class="text-sm"><span class="text-muted">Path 4:</span> High error rate on interface</span>
+                            <span class="text-accent">✓</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3" style="background: hsla(168, 76%, 42%, 0.1); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem;">
+                            <span class="text-sm"><span class="text-muted">Path 5:</span> Network interface errors</span>
+                            <span class="text-accent">✓</span>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-box highlight-accent mt-4" style="margin-bottom: 0;">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-muted">Root Cause</p>
+                                <p class="font-semibold">Network interface errors</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <p class="text-sm text-muted">Confidence</p>
+                                <p class="font-semibold text-accent text-2xl">80%</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-muted mt-2">4/5 reasoning paths agreed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 10: Tree-of-Thoughts -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Tree-of-Thoughts (ToT)</h1>
+            <p class="slide-subtitle">Exploring multiple solution strategies before committing</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 class="font-semibold mb-4">Application: Network Design</h3>
+                    
+                    <div class="card mb-4">
+                        <p class="text-muted mb-4"><strong>Problem:</strong> "Design a high-availability network for a data center with 500 servers"</p>
+                        
+                        <div class="flex flex-col gap-3">
+                            <div class="p-3" style="background: var(--muted); border-radius: 0.5rem;">
+                                <p class="text-sm font-medium">Approach 1: Traditional 3-tier</p>
+                                <p class="text-xs text-muted">Core-Aggregation-Access with HSRP/VSS</p>
+                            </div>
+                            <div class="p-3" style="background: hsla(168, 76%, 42%, 0.2); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem;">
+                                <p class="text-sm font-medium">Approach 2: Spine-Leaf ✓</p>
+                                <p class="text-xs text-muted">8 spine, 32 leaf, BGP EVPN overlay</p>
+                            </div>
+                            <div class="p-3" style="background: var(--muted); border-radius: 0.5rem;">
+                                <p class="text-sm font-medium">Approach 3: Hybrid</p>
+                                <p class="text-xs text-muted">Mix of traditional + fabric</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-box highlight-accent">
+                        <p class="text-sm"><strong class="text-accent">Selected:</strong> Spine-Leaf (Approach 2)</p>
+                        <p class="text-xs text-muted">Best balance of scalability and resilience</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h4 class="font-semibold mb-6" style="text-align: center;">Decision Tree</h4>
+                    
+                    <div style="text-align: center;">
+                        <div class="badge mb-4">Network Design Problem</div>
+                        <div style="width: 2px; height: 1.5rem; background: var(--primary); margin: 0 auto;"></div>
+                        
+                        <div class="grid grid-3 gap-4 mt-4">
+                            <div class="p-3" style="background: var(--muted); border: 1px solid var(--border); border-radius: 0.5rem; text-align: center;">
+                                <p class="text-sm font-medium">3-Tier</p>
+                                <p class="text-lg font-mono text-muted">75%</p>
+                                <i class="fas fa-times-circle text-muted"></i>
+                            </div>
+                            <div class="p-3" style="background: hsla(168, 76%, 42%, 0.2); border: 2px solid var(--accent); border-radius: 0.5rem; text-align: center;">
+                                <p class="text-sm font-medium">Spine-Leaf</p>
+                                <p class="text-lg font-mono text-accent">92%</p>
+                                <i class="fas fa-check-circle text-accent"></i>
+                            </div>
+                            <div class="p-3" style="background: var(--muted); border: 1px solid var(--border); border-radius: 0.5rem; text-align: center;">
+                                <p class="text-sm font-medium">Hybrid</p>
+                                <p class="text-lg font-mono text-muted">78%</p>
+                                <i class="fas fa-times-circle text-muted"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 text-xs text-muted text-left">
+                            <p class="mb-2 font-medium">Evaluation Criteria:</p>
+                            <div class="grid grid-2 gap-2">
+                                <span>• Scalability</span>
+                                <span>• Cost</span>
+                                <span>• Operational simplicity</span>
+                                <span>• Failure resilience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box highlight-secondary mt-6">
+                <p class="text-sm"><strong class="text-secondary">Research Insight (2025):</strong> Tree-of-Thoughts and self-consistency improve accuracy by 15-30% but increase inference cost 3-5x.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Continue in next part due to length... -->
+
+    <!-- SLIDE 11: RLVR Paradigm -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">RLVR: Reinforcement Learning with Verifiable Rewards</h1>
+            <p class="slide-subtitle">The paradigm shift from human feedback to verifiable rewards</p>
+            
+            <div class="grid grid-2 mb-8">
+                <div class="card" style="border-color: var(--border);">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--muted-foreground);"></div>
+                        <h3 class="font-semibold">RLHF (Traditional)</h3>
+                    </div>
+                    <div class="text-sm" style="line-height: 2;">
+                        <p><span class="text-muted">Problem:</span> "Write a helpful email"</p>
+                        <p><span class="text-muted">Reward:</span> <span class="text-chart-4">Human preference (subjective)</span></p>
+                        <p><span class="text-muted">Scale:</span> ~10K examples</p>
+                        <p><span class="text-muted">Result:</span> Aligned, but not necessarily reasoning</p>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-xs text-muted">
+                        <i class="fas fa-times-circle text-destructive"></i>
+                        Limited by human annotation cost
+                    </div>
+                </div>
+                
+                <div class="card" style="border-color: hsla(168, 76%, 42%, 0.5);">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--accent);"></div>
+                        <h3 class="font-semibold">RLVR (New)</h3>
+                    </div>
+                    <div class="text-sm" style="line-height: 2;">
+                        <p><span class="text-muted">Problem:</span> "Solve: x + 5 = 12"</p>
+                        <p><span class="text-muted">Reward:</span> <span class="text-accent">Correctness check (objective)</span></p>
+                        <p><span class="text-muted">Scale:</span> Millions (automatic)</p>
+                        <p><span class="text-muted">Result:</span> <span class="text-accent">Reasoning capabilities emerge</span></p>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-xs text-accent">
+                        <i class="fas fa-check-circle"></i>
+                        Unlimited synthetic data generation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="font-semibold mb-4">Why RLVR Works for Reasoning</h3>
+                <div class="grid grid-4">
+                    <div style="text-align: center;">
+                        <div class="number-circle number-circle-primary" style="margin: 0 auto 0.75rem;">1</div>
+                        <p class="font-semibold text-sm">Verifiable Domains</p>
+                        <p class="text-xs text-muted">Math, code, logic have objective answers</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="number-circle number-circle-primary" style="margin: 0 auto 0.75rem;">2</div>
+                        <p class="font-semibold text-sm">Automatic Reward</p>
+                        <p class="text-xs text-muted">No human labeling needed</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="number-circle number-circle-primary" style="margin: 0 auto 0.75rem;">3</div>
+                        <p class="font-semibold text-sm">Exploration</p>
+                        <p class="text-xs text-muted">Model learns to "think" through problems</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="number-circle number-circle-primary" style="margin: 0 auto 0.75rem;">4</div>
+                        <p class="font-semibold text-sm">CoT Emerges</p>
+                        <p class="text-xs text-muted">Intermediate steps improve reward</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 12: GRPO Algorithm -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">GRPO Algorithm</h1>
+            <p class="slide-subtitle">Group Relative Policy Optimization - Simpler and more stable than PPO</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 class="font-semibold mb-4">Why GRPO over PPO?</h3>
+                    
+                    <div class="card mb-4">
+                        <p class="text-sm text-muted">Traditional PPO requires:</p>
+                        <ul class="text-sm text-muted mt-2">
+                            <li class="flex items-center gap-2"><div class="bullet bullet-destructive" style="margin-top: 0;"></div> Separate critic network</li>
+                            <li class="flex items-center gap-2"><div class="bullet bullet-destructive" style="margin-top: 0;"></div> Complex advantage calculation</li>
+                            <li class="flex items-center gap-2"><div class="bullet bullet-destructive" style="margin-top: 0;"></div> Clipping mechanism</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card" style="border-color: hsla(168, 76%, 42%, 0.3);">
+                        <p class="text-sm text-accent">GRPO simplifies:</p>
+                        <ul class="text-sm text-muted mt-2">
+                            <li class="flex items-center gap-2"><div class="bullet bullet-accent" style="margin-top: 0;"></div> No critic network needed</li>
+                            <li class="flex items-center gap-2"><div class="bullet bullet-accent" style="margin-top: 0;"></div> Direct batch comparison</li>
+                            <li class="flex items-center gap-2"><div class="bullet bullet-accent" style="margin-top: 0;"></div> More stable for LLMs</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box highlight-primary">
+                        <p class="text-sm font-medium">Key Innovation</p>
+                        <p class="text-sm text-muted">Group-relative advantages: normalize rewards within batch.</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dot code-dot-red"></div>
+                            <div class="code-dot code-dot-yellow"></div>
+                            <div class="code-dot code-dot-green"></div>
+                            <span class="code-title">grpo.py</span>
+                        </div>
+                        <div class="code-content">
+<pre><span class="kw">def</span> <span class="fn">grpo_loss</span>(log_probs, ref_log_probs, rewards, beta=<span class="num">0.01</span>):
+    <span class="cmt"># Group-relative advantages</span>
+    advantages = (rewards - rewards.<span class="fn">mean</span>()) / (rewards.<span class="fn">std</span>() + <span class="num">1e-8</span>)
+    
+    <span class="cmt"># KL divergence penalty</span>
+    kl = (log_probs.<span class="fn">exp</span>() * (log_probs - ref_log_probs)).<span class="fn">sum</span>()
+    
+    <span class="cmt"># Combined loss</span>
+    loss = -(advantages * log_probs).<span class="fn">mean</span>() + beta * kl.<span class="fn">mean</span>()
+    
+    <span class="kw">return</span> loss</pre>
+                        </div>
+                    </div>
+                    
+                    <div class="card mt-4">
+                        <h4 class="font-semibold mb-3">GRPO Innovations (2025)</h4>
+                        <div class="text-sm" style="line-height: 2;">
+                            <p><span class="text-primary">1.</span> <span class="text-muted">Zero-gradient filtering - Skip vanishing gradients</span></p>
+                            <p><span class="text-primary">2.</span> <span class="text-muted">Active sampling - Prioritize hard examples</span></p>
+                            <p><span class="text-primary">3.</span> <span class="text-muted">Token-level rewards - Credit each reasoning step</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 13: Inference Compute -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Inference-Time Compute Scaling</h1>
+            <p class="slide-subtitle">More compute at inference = better answers, but at what cost?</p>
+            
+            <div class="table-container card mb-8">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Priority</th>
+                            <th>Method</th>
+                            <th>Samples</th>
+                            <th>Time</th>
+                            <th>Accuracy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="flex items-center gap-2"><i class="fas fa-bolt text-accent"></i> Fast</span></td>
+                            <td class="text-muted">Greedy</td>
+                            <td class="font-mono text-muted">1</td>
+                            <td class="font-mono text-accent">1s</td>
+                            <td class="font-mono text-muted">70%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="flex items-center gap-2"><i class="fas fa-balance-scale text-chart-4"></i> Balanced</span></td>
+                            <td class="text-muted">Self-consistency</td>
+                            <td class="font-mono text-muted">3</td>
+                            <td class="font-mono text-chart-4">10s</td>
+                            <td class="font-mono text-chart-4">90%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="flex items-center gap-2"><i class="fas fa-clock text-primary"></i> Accurate</span></td>
+                            <td class="text-muted">Tree-of-thoughts</td>
+                            <td class="font-mono text-muted">10</td>
+                            <td class="font-mono text-primary">50s</td>
+                            <td class="font-mono text-primary">95%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card">
+                <h3 class="font-semibold mb-4">NOC Strategy</h3>
+                <div class="grid grid-3">
+                    <div class="p-4" style="background: hsla(168, 76%, 42%, 0.1); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem;">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-bolt text-accent"></i>
+                            <span class="font-semibold">Routine Monitoring</span>
+                        </div>
+                        <p class="text-sm text-muted">Use fast greedy decoding for constant health checks</p>
+                        <div class="mt-3 text-xs text-accent">Method: Greedy (1 sample)</div>
+                    </div>
+                    
+                    <div class="p-4" style="background: hsla(45, 93%, 58%, 0.1); border: 1px solid hsla(45, 93%, 58%, 0.3); border-radius: 0.5rem;">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-balance-scale text-chart-4"></i>
+                            <span class="font-semibold">Active Incident</span>
+                        </div>
+                        <p class="text-sm text-muted">Balance speed and accuracy during live issues</p>
+                        <div class="mt-3 text-xs text-chart-4">Method: Self-consistency (3-5)</div>
+                    </div>
+                    
+                    <div class="p-4" style="background: hsla(192, 91%, 50%, 0.1); border: 1px solid hsla(192, 91%, 50%, 0.3); border-radius: 0.5rem;">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-clock text-primary"></i>
+                            <span class="font-semibold">Root Cause Analysis</span>
+                        </div>
+                        <p class="text-sm text-muted">Maximum accuracy for post-incident review</p>
+                        <div class="mt-3 text-xs text-primary">Method: Tree-of-thoughts (10+)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 14: NOC Applications -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">NOC Applications: Root Cause Analysis</h1>
+            <p class="slide-subtitle">Practical applications of reasoning models in Network Operations</p>
+            
+            <div class="card mb-6" style="border-color: hsla(0, 84%, 60%, 0.3);">
+                <div class="flex items-center gap-3 mb-4">
+                    <i class="fas fa-exclamation-triangle text-destructive"></i>
+                    <span class="font-semibold">Alert: BGP Route Overflow</span>
+                    <span class="badge">HIGH SEVERITY</span>
+                </div>
+                <p class="text-sm text-muted">Border router receiving <span class="text-destructive font-mono">850K</span> BGP routes (normal: ~100K)</p>
+            </div>
+            
+            <div class="grid grid-2">
+                <div class="flex flex-col gap-4">
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="number-circle number-circle-primary">1</div>
+                            <span class="font-semibold">Symptom Analysis</span>
+                        </div>
+                        <p class="text-sm text-muted">8.5x increase in routing table size. Layer 3 (Network Layer) issue.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="number-circle number-circle-primary">2</div>
+                            <span class="font-semibold">Hypothesis Generation</span>
+                        </div>
+                        <ul class="text-sm text-muted">
+                            <li><span class="text-accent">a)</span> BGP route leak from peer AS</li>
+                            <li class="text-muted" style="opacity: 0.5;">b) BGP hijack attack</li>
+                            <li class="text-muted" style="opacity: 0.5;">c) Internal misconfiguration</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="number-circle number-circle-primary">3</div>
+                            <span class="font-semibold">Evidence Evaluation</span>
+                        </div>
+                        <div class="text-sm">
+                            <p class="text-muted"><span class="text-accent">✓</span> Routes originated from AS65001</p>
+                            <p class="text-muted"><span class="text-accent">✓</span> No prefix filter on peer session</p>
+                            <p class="text-muted"><span class="text-accent">✓</span> Recent config change matches timing</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col gap-4">
+                    <div class="card" style="border-color: hsla(168, 76%, 42%, 0.3);">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i class="fas fa-search text-accent"></i>
+                            <span class="font-semibold">Root Cause</span>
+                        </div>
+                        <p>BGP route leak from AS65001</p>
+                        <div class="mt-2 flex items-center gap-2">
+                            <span class="text-sm text-muted">Confidence:</span>
+                            <span class="font-mono text-accent">95%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="border-color: hsla(192, 91%, 50%, 0.3);">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i class="fas fa-wrench text-primary"></i>
+                            <span class="font-semibold">Solution</span>
+                        </div>
+                        <div class="text-sm font-mono text-muted" style="line-height: 1.8;">
+                            <p class="text-primary"># Apply strict prefix filter</p>
+                            <p>ip prefix-list AS65001-INBOUND permit 203.0.113.0/24</p>
+                            <p>ip prefix-list AS65001-INBOUND deny 0.0.0.0/0 le 32</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-shield-alt text-secondary"></i>
+                            <span class="font-semibold">Prevention</span>
+                        </div>
+                        <ul class="text-sm text-muted">
+                            <li>• Implement IRR-based filter generation</li>
+                            <li>• Add max-prefix limit</li>
+                            <li>• Enable RPKI validation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 15: Config Generation -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Configuration Generation & Validation</h1>
+            <p class="slide-subtitle">Generate and validate network configurations using reasoning</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 class="font-semibold mb-4">Requirements Input</h3>
+                    <div class="card font-mono text-sm mb-4">
+                        <p><span class="text-primary">vendor:</span> <span class="text-accent">"Cisco IOS-XE"</span></p>
+                        <p><span class="text-primary">device_type:</span> <span class="text-accent">"access_switch"</span></p>
+                        <p><span class="text-primary">management_vlan:</span> <span class="text-chart-4">10</span></p>
+                        <p><span class="text-primary">data_vlans:</span> [<span class="text-chart-4">20, 30, 40</span>]</p>
+                        <p><span class="text-primary">security:</span></p>
+                        <p style="padding-left: 1rem;"><span class="text-secondary">port_security:</span> <span class="text-accent">true</span></p>
+                        <p style="padding-left: 1rem;"><span class="text-secondary">dhcp_snooping:</span> <span class="text-accent">true</span></p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4 class="font-semibold mb-3">Validation Result</h4>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center justify-between p-2" style="background: hsla(0, 84%, 60%, 0.1); border-radius: 0.5rem;">
+                                <span class="text-sm text-muted">Passwords not encrypted</span>
+                                <span class="text-xs font-medium text-destructive">CRITICAL</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2" style="background: hsla(0, 84%, 60%, 0.1); border-radius: 0.5rem;">
+                                <span class="text-sm text-muted">SSH not configured</span>
+                                <span class="text-xs font-medium text-destructive">CRITICAL</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2" style="background: hsla(45, 93%, 58%, 0.1); border-radius: 0.5rem;">
+                                <span class="text-sm text-muted">Weak passwords detected</span>
+                                <span class="text-xs font-medium text-chart-4">WARNING</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2" style="background: hsla(168, 76%, 42%, 0.1); border-radius: 0.5rem;">
+                                <span class="text-sm text-muted">VLANs configured correctly</span>
+                                <span class="text-xs font-medium text-accent">PASS</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-sm text-muted">Score:</span>
+                            <span class="font-mono text-xl text-chart-4">61/100</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Generated Configuration</h3>
+                    <div class="code-block" style="max-height: 400px; overflow-y: auto;">
+                        <div class="code-header">
+                            <div class="code-dot code-dot-red"></div>
+                            <div class="code-dot code-dot-yellow"></div>
+                            <div class="code-dot code-dot-green"></div>
+                            <span class="code-title">switch_config.txt</span>
+                        </div>
+                        <div class="code-content">
+<pre><span class="cmt">! VLANs</span>
+vlan 10
+ name MANAGEMENT
+vlan 20
+ name DATA-DEPT-A
+
+<span class="cmt">! Spanning Tree</span>
+spanning-tree mode rapid-pvst
+spanning-tree portfast default
+
+<span class="cmt">! DHCP Snooping</span>
+ip dhcp snooping
+ip dhcp snooping vlan 20,30,40
+
+<span class="cmt">! Uplink config (trunk)</span>
+interface range Gi1/0/1-2
+ description UPLINK_TO_CORE
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ ip dhcp snooping trust
+
+<span class="cmt">! Access ports</span>
+interface range Gi1/0/3-48
+ description ACCESS_PORT
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security max 3</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 16: Limitations -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Current Limitations</h1>
+            <p class="slide-subtitle">Understanding the boundaries of current reasoning models</p>
+            
+            <div class="grid grid-2">
+                <div class="card" style="border-color: hsla(0, 84%, 60%, 0.3);">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-exclamation-triangle text-destructive"></i>
+                        <span class="font-semibold">Hallucination in Technical Details</span>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <div class="p-3" style="background: hsla(0, 84%, 60%, 0.1); border-radius: 0.5rem;">
+                            <p class="text-xs text-muted mb-1">Bad Response:</p>
+                            <p class="text-sm">"The MTU on GigabitEthernet0/1 is 1500 bytes."</p>
+                            <p class="text-xs text-destructive mt-1">Model doesn't have access to actual config</p>
+                        </div>
+                        <div class="p-3" style="background: hsla(168, 76%, 42%, 0.1); border-radius: 0.5rem;">
+                            <p class="text-xs text-muted mb-1">Good Response:</p>
+                            <p class="text-sm">"Please run: show interface GigabitEthernet0/1 | include MTU"</p>
+                            <p class="text-xs text-accent mt-1">Acknowledges data limitation</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card" style="border-color: hsla(45, 93%, 58%, 0.3);">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-comment-alt text-chart-4"></i>
+                        <span class="font-semibold">Benchmark Saturation</span>
+                    </div>
+                    <ul class="feature-list text-sm">
+                        <li><div class="bullet" style="background: var(--chart-4);"></div><span class="text-muted">Models optimize for test performance, not real-world capability</span></li>
+                        <li><div class="bullet" style="background: var(--chart-4);"></div><span class="text-muted">Math benchmarks ≠ network troubleshooting ability</span></li>
+                        <li><div class="bullet" style="background: var(--chart-4);"></div><span class="text-muted">Need domain-specific evaluation</span></li>
+                    </ul>
+                </div>
+                
+                <div class="card" style="border-color: hsla(192, 91%, 50%, 0.3);">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-dollar-sign text-primary"></i>
+                        <span class="font-semibold">Cost vs. Accuracy Trade-off</span>
+                    </div>
+                    <div class="text-sm" style="line-height: 2;">
+                        <div class="flex justify-between"><span class="text-muted">Base LLM:</span><span class="font-mono">$0.002, 1s, 70%</span></div>
+                        <div class="flex justify-between"><span class="text-muted">Reasoning:</span><span class="font-mono">$0.02, 10s, 90%</span></div>
+                        <div class="flex justify-between"><span class="text-muted">Self-consistency (5x):</span><span class="font-mono">$0.10, 50s, 95%</span></div>
+                    </div>
+                    <p class="mt-4 text-xs text-primary">When is 95% worth 50x cost?</p>
+                </div>
+                
+                <div class="card" style="border-color: hsla(270, 70%, 60%, 0.3);">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-brain text-secondary"></i>
+                        <span class="font-semibold">No True "Understanding"</span>
+                    </div>
+                    <ul class="feature-list text-sm">
+                        <li><div class="bullet bullet-secondary"></div><span class="text-muted">Models pattern-match, don't truly understand protocols</span></li>
+                        <li><div class="bullet bullet-secondary"></div><span class="text-muted">Can fail on novel scenarios outside training</span></li>
+                        <li><div class="bullet bullet-secondary"></div><span class="text-muted">Still need human verification for critical decisions</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="highlight-box highlight-muted mt-6">
+                <p class="text-sm" style="text-align: center;"><strong>Key Message:</strong> Reasoning models are powerful tools, but they're co-pilots, not autopilots.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 17: Future Directions -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Future Directions</h1>
+            <p class="slide-subtitle">Emerging research directions based on 2025 papers</p>
+            
+            <div class="grid grid-2">
+                <div class="card card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="icon-box icon-box-primary"><i class="fas fa-sparkles"></i></div>
+                        <span class="font-semibold">Process Reward Models (PRMs)</span>
+                    </div>
+                    <ul class="feature-list text-sm">
+                        <li><div class="bullet bullet-muted"></div><span class="text-muted">Reward each step in reasoning chain, not just final answer</span></li>
+                        <li><div class="bullet bullet-muted"></div><span class="text-muted">Enables better credit assignment</span></li>
+                        <li><div class="bullet bullet-muted"></div><span class="text-muted">Catches errors earlier in reasoning</span></li>
+                    </ul>
+                </div>
+                
+                <div class="card card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="icon-box icon-box-secondary"><i class="fas fa-code-branch"></i></div>
+                        <span class="font-semibold">Hybrid Neuro-Symbolic</span>
+                    </div>
+                    <ul class="feature-list text-sm">
+                        <li><div class="bullet bullet-muted"></div><span class="text-muted">Combine neural LLM with symbolic network simulator</span></li>
+                        <li><div class="bullet bullet-muted"></div><span class="text-muted">LLM generates hypothesis, simulator verifies</span></li>
+                        <li><div class="bullet bullet-muted"></div><span class="text-muted">Iterative refinement based on simulation feedback</span></li>
+                    </ul>
+                </div>
+                
+                <div class="card card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="icon-box icon-box-accent"><i class="fas fa-sync-alt"></i></div>
+                        <span class="font-semibold">Continual Learning</span>
+                    </div>
+                    <ul class="feature-list text-sm">
+                        <li><div class="bullet bullet-muted"></div><span class="text-muted">Learn from NOC engineer corrections</span></li>
+                        <li><div class="bullet bullet-muted"></div><span class="text-muted">Adapt to specific network environment</span></li>
+                        <li><div class="bullet bullet-muted"></div><span class="text-muted">Privacy-preserving: Keep training data on-premise</span></li>
+                    </ul>
+                </div>
+                
+                <div class="card card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="icon-box" style="background: hsla(45, 93%, 58%, 0.1); border: 1px solid hsla(45, 93%, 58%, 0.2); color: var(--chart-4);"><i class="fas fa-users"></i></div>
+                        <span class="font-semibold">Multi-Agent Reasoning</span>
+                    </div>
+                    <p class="text-sm text-muted mb-3">Network Incident → Parallel Agents:</p>
+                    <div class="grid grid-2 gap-2 text-xs">
+                        <span class="badge" style="background: hsla(45, 93%, 58%, 0.1); color: var(--chart-4); border-color: hsla(45, 93%, 58%, 0.3);">Layer 1-3 specialist</span>
+                        <span class="badge" style="background: hsla(45, 93%, 58%, 0.1); color: var(--chart-4); border-color: hsla(45, 93%, 58%, 0.3);">Layer 4-7 specialist</span>
+                        <span class="badge" style="background: hsla(45, 93%, 58%, 0.1); color: var(--chart-4); border-color: hsla(45, 93%, 58%, 0.3);">Security specialist</span>
+                        <span class="badge" style="background: hsla(45, 93%, 58%, 0.1); color: var(--chart-4); border-color: hsla(45, 93%, 58%, 0.3);">Historical matcher</span>
+                    </div>
+                    <p class="text-xs text-muted mt-3">→ Consensus mechanism → Final diagnosis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 18: Deployment Roadmap -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Deployment Roadmap</h1>
+            <p class="slide-subtitle">A phased approach to deploying reasoning models in production NOC</p>
+            
+            <div class="grid grid-3 mb-8">
+                <div class="card" style="border-color: hsla(168, 76%, 42%, 0.3);">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="number-circle" style="background: hsla(168, 76%, 42%, 0.2); color: var(--accent);">1</div>
+                        <div>
+                            <p class="font-semibold">Passive Assistant</p>
+                            <p class="text-xs text-muted">Months 1-3</p>
+                        </div>
+                    </div>
+                    <ul class="text-sm text-muted" style="line-height: 2;">
+                        <li>• Model generates recommendations</li>
+                        <li>• Humans execute all actions</li>
+                        <li>• Build confidence, collect feedback</li>
+                        <li>• Identify failure modes</li>
+                    </ul>
+                </div>
+                
+                <div class="card" style="border-color: hsla(45, 93%, 58%, 0.3);">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="number-circle" style="background: hsla(45, 93%, 58%, 0.2); color: var(--chart-4);">2</div>
+                        <div>
+                            <p class="font-semibold">Active Co-Pilot</p>
+                            <p class="text-xs text-muted">Months 4-6</p>
+                        </div>
+                    </div>
+                    <ul class="text-sm text-muted" style="line-height: 2;">
+                        <li>• Auto-execute low-risk actions</li>
+                        <li>• Human approval for high-risk</li>
+                        <li>• A/B test vs human-only</li>
+                        <li>• Continuous improvement</li>
+                    </ul>
+                </div>
+                
+                <div class="card" style="border-color: hsla(192, 91%, 50%, 0.3);">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="number-circle number-circle-primary">3</div>
+                        <div>
+                            <p class="font-semibold">Autonomous Agent</p>
+                            <p class="text-xs text-muted">Months 7+</p>
+                        </div>
+                    </div>
+                    <ul class="text-sm text-muted" style="line-height: 2;">
+                        <li>• Handle routine incidents end-to-end</li>
+                        <li>• Humans handle edge cases</li>
+                        <li>• Continuous monitoring</li>
+                        <li>• Feedback loop for improvement</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="fas fa-chart-bar text-accent"></i>
+                    <span class="font-semibold">ROI Calculation</span>
+                </div>
+                <div class="grid grid-3">
+                    <div>
+                        <p class="text-sm text-muted mb-2">Current State</p>
+                        <p>100 incidents/month</p>
+                        <p>2 hours avg resolution</p>
+                        <p class="text-muted">Cost: <span class="font-mono text-destructive">$15,000/mo</span></p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-muted mb-2">With Reasoning Model</p>
+                        <p>70 auto-resolved (30 min)</p>
+                        <p>30 need human (1.5 hr)</p>
+                        <p class="text-muted">Cost: <span class="font-mono text-accent">$8,010/mo</span></p>
+                    </div>
+                    <div class="p-4" style="background: hsla(168, 76%, 42%, 0.1); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem;">
+                        <p class="text-sm text-muted mb-2">Savings</p>
+                        <p class="text-2xl font-bold text-accent">$83,880/year</p>
+                        <p class="text-sm text-muted mt-1">ROI: <span class="text-accent">87%</span> after infrastructure</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 19: Hands-On Exercise -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Hands-On Exercise</h1>
+            <p class="slide-subtitle">Build a reasoning chain for network troubleshooting</p>
+            
+            <div class="flex gap-4 mb-6">
+                <span class="badge"><i class="fas fa-flask"></i> Exercise</span>
+                <span class="badge badge-secondary"><i class="fas fa-clock"></i> 10 minutes</span>
+            </div>
+            
+            <div class="grid grid-2">
+                <div>
+                    <div class="card mb-4" style="border-color: hsla(192, 91%, 50%, 0.3);">
+                        <h3 class="font-semibold mb-3">Scenario</h3>
+                        <p class="italic">"Users in VLAN 30 cannot access the internet, but VLAN 20 works fine. Both VLANs route through the same gateway router."</p>
+                    </div>
+                    
+                    <div class="card mb-4">
+                        <h3 class="font-semibold mb-3">Your Solution Should</h3>
+                        <ol class="flex flex-col gap-2 text-sm">
+                            <li class="flex items-center gap-2">
+                                <div class="number-circle number-circle-primary">1</div>
+                                <span class="text-muted">Parse the problem</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <div class="number-circle number-circle-primary">2</div>
+                                <span class="text-muted">Generate hypotheses</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <div class="number-circle number-circle-primary">3</div>
+                                <span class="text-muted">Test systematically</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <div class="number-circle number-circle-primary">4</div>
+                                <span class="text-muted">Identify root cause</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <div class="number-circle number-circle-primary">5</div>
+                                <span class="text-muted">Propose solution</span>
+                            </li>
+                        </ol>
+                    </div>
+                    
+                    <div class="highlight-box highlight-accent">
+                        <h4 class="font-semibold mb-2">Expected Output</h4>
+                        <div class="text-sm">
+                            <p class="text-muted"><span class="text-accent">Root Cause:</span> NAT not configured for VLAN 30 subnet</p>
+                            <p class="text-muted"><span class="text-accent">Evidence:</span> NAT translations show VLAN 20 only; ACL blocks VLAN 30</p>
+                            <p class="text-muted"><span class="text-accent">Solution:</span> Add VLAN 30 to NAT pool and update ACL</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dot code-dot-red"></div>
+                            <div class="code-dot code-dot-yellow"></div>
+                            <div class="code-dot code-dot-green"></div>
+                            <span class="code-title">exercise.py</span>
+                        </div>
+                        <div class="code-content">
+<pre><span class="kw">def</span> <span class="fn">troubleshoot_with_reasoning</span>(problem, run_cmd):
+    <span class="str">"""
+    Task: Implement reasoning-based troubleshooter
+    """</span>
+    reasoning_steps = []
+    
+    <span class="cmt"># Step 1: Parse problem</span>
+    reasoning_steps.<span class="fn">append</span>({
+        <span class="str">'step'</span>: <span class="num">1</span>,
+        <span class="str">'thought'</span>: <span class="str">'VLAN 30 broken, VLAN 20 works.'</span>,
+        <span class="str">'hypothesis'</span>: <span class="str">'Problem isolated to VLAN 30'</span>
+    })
+    
+    <span class="cmt"># Step 2: Check NAT translations</span>
+    result = <span class="fn">run_cmd</span>(<span class="str">"show ip nat translations"</span>)
+    <span class="cmt"># Expected: Only VLAN 20 entries</span>
+    
+    <span class="cmt"># Step 3: Check firewall/ACL</span>
+    result = <span class="fn">run_cmd</span>(<span class="str">"show access-list"</span>)
+    <span class="cmt"># Expected: ACL permits VLAN 20 only</span>
+    
+    <span class="cmt"># TODO: Complete additional steps...</span>
+    
+    <span class="kw">return</span> {
+        <span class="str">'root_cause'</span>: <span class="str">'NAT not configured for VLAN 30'</span>,
+        <span class="str">'confidence'</span>: <span class="num">0.95</span>
+    }</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 20: Key Takeaways -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Key Takeaways</h1>
+            <p class="slide-subtitle">Remember these key points from today's lecture</p>
+            
+            <div class="grid grid-3">
+                <div class="card card-hover">
+                    <div class="flex items-start gap-3">
+                        <div class="number-circle number-circle-primary">1</div>
+                        <div>
+                            <p class="font-semibold">Reasoning ≠ Just Scaling</p>
+                            <p class="text-sm text-muted mt-1">Emerged from RL on verifiable tasks (RLVR), not just bigger models</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card card-hover">
+                    <div class="flex items-start gap-3">
+                        <div class="number-circle" style="background: hsla(270, 70%, 60%, 0.2); color: var(--secondary);">2</div>
+                        <div>
+                            <p class="font-semibold">GRPO Enables Training</p>
+                            <p class="text-sm text-muted mt-1">Simpler than PPO, more stable for language models</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card card-hover">
+                    <div class="flex items-start gap-3">
+                        <div class="number-circle" style="background: hsla(168, 76%, 42%, 0.2); color: var(--accent);">3</div>
+                        <div>
+                            <p class="font-semibold">Chain-of-Thought is Crucial</p>
+                            <p class="text-sm text-muted mt-1">Transparent reasoning improves accuracy and trust</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card card-hover">
+                    <div class="flex items-start gap-3">
+                        <div class="number-circle" style="background: hsla(45, 93%, 58%, 0.2); color: var(--chart-4);">4</div>
+                        <div>
+                            <p class="font-semibold">Inference Compute Trade-offs</p>
+                            <p class="text-sm text-muted mt-1">More compute = better answers (but higher cost/latency)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card card-hover">
+                    <div class="flex items-start gap-3">
+                        <div class="number-circle" style="background: hsla(340, 82%, 62%, 0.2); color: var(--chart-5);">5</div>
+                        <div>
+                            <p class="font-semibold">Real NOC Applications</p>
+                            <p class="text-sm text-muted mt-1">Diagnosis, config generation, capacity planning</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card card-hover">
+                    <div class="flex items-start gap-3">
+                        <div class="number-circle" style="background: hsla(192, 91%, 50%, 0.2); color: var(--chart-1);">6</div>
+                        <div>
+                            <p class="font-semibold">Humans Still Needed</p>
+                            <p class="text-sm text-muted mt-1">Models are co-pilots, not full autopilots</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box mt-8" style="background: linear-gradient(135deg, hsla(192, 91%, 50%, 0.1), hsla(270, 70%, 60%, 0.1), hsla(168, 76%, 42%, 0.1)); border: 1px solid hsla(192, 91%, 50%, 0.2);">
+                <div class="flex items-start gap-4">
+                    <i class="fas fa-star text-primary"></i>
+                    <div>
+                        <p class="text-lg">"Reasoning models represent a fundamental shift in AI capabilities — from pattern matching to systematic problem-solving."</p>
+                        <p class="text-sm text-muted mt-2">The key is knowing when and how to apply them effectively.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 21: Resources -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Recommended Resources</h1>
+            <p class="slide-subtitle">Further reading and resources for deep diving</p>
+            
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-book text-primary"></i>
+                        <h3 class="font-semibold">Books</h3>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <div class="p-3" style="background: var(--muted); border-radius: 0.5rem;">
+                            <p class="font-medium text-sm">"Build a Large Language Model From Scratch"</p>
+                            <p class="text-xs text-muted mt-1">Sebastian Raschka • Chapters 1-3, 5, 7</p>
+                        </div>
+                        <div class="p-3" style="background: var(--muted); border-radius: 0.5rem;">
+                            <p class="font-medium text-sm">"Build a Reasoning Model From Scratch"</p>
+                            <p class="text-xs text-muted mt-1">Manning MEAP • RLVR and GRPO chapters</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-file-alt text-secondary"></i>
+                        <h3 class="font-semibold">Key Papers (2025)</h3>
+                    </div>
+                    <div class="text-sm" style="line-height: 2;">
+                        <p><span class="text-secondary">•</span> <span class="text-muted"><strong>DeepSeek-R1:</strong> Incentivizing Reasoning in LLMs via RL</span></p>
+                        <p><span class="text-secondary">•</span> <span class="text-muted"><strong>Kimi k1.5:</strong> Scaling RL with LLMs</span></p>
+                        <p><span class="text-secondary">•</span> <span class="text-muted"><strong>Process Reward Models:</strong> Mathematical Reasoning</span></p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-external-link-alt text-accent"></i>
+                        <h3 class="font-semibold">Online Resources</h3>
+                    </div>
+                    <div class="text-sm" style="line-height: 2;">
+                        <p><span class="text-accent">•</span> <span class="text-muted">Sebastian Raschka's Substack: "State of LLMs 2025"</span></p>
+                        <p><span class="text-accent">•</span> <span class="text-muted">HuggingFace Models: /models?other=reasoning</span></p>
+                        <p><span class="text-accent">•</span> <span class="text-muted">Papers with Code: /task/reasoning</span></p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-code text-chart-4"></i>
+                        <h3 class="font-semibold">Tools & Libraries</h3>
+                    </div>
+                    <div class="text-sm font-mono text-muted" style="line-height: 2;">
+                        <p class="text-chart-4"># Model serving</p>
+                        <p>pip install vllm transformers</p>
+                        <p class="text-chart-4 mt-3"># Network automation</p>
+                        <p>pip install netmiko napalm nornir</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-6" style="border-color: hsla(192, 91%, 50%, 0.3);">
+                <div class="flex items-center gap-3">
+                    <i class="fab fa-github text-primary fa-lg"></i>
+                    <div>
+                        <p class="font-semibold">Course Repository</p>
+                        <p class="text-sm text-primary font-mono">github.com/politehnica-cs/reasoning-models-noc-2026</p>
+                        <p class="text-xs text-muted mt-1">Includes all code examples, Jupyter notebooks, and evaluation benchmarks</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 22: Thank You -->
+    <section class="slide slide-centered">
+        <div class="slide-content" style="max-width: 700px; text-align: center;">
+            <div class="glow-blob float-animation" style="width: 400px; height: 400px; background: var(--gradient-primary); top: 20%; left: 10%;"></div>
+            <div class="glow-blob float-animation" style="width: 300px; height: 300px; background: var(--gradient-primary); bottom: 20%; right: 10%; animation-delay: 2s;"></div>
+            
+            <div class="flex justify-center mb-8">
+                <div class="icon-box icon-box-primary" style="width: 5rem; height: 5rem;"><i class="fas fa-graduation-cap fa-2x"></i></div>
+            </div>
+            
+            <h1 style="font-size: 3.5rem; margin-bottom: 1.5rem;">Thank You!</h1>
+            
+            <p class="text-lg text-muted mb-8" style="max-width: 500px; margin: 0 auto;">Questions? Let's discuss reasoning models, network automation, or anything from today's lecture.</p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <div class="card px-6 py-4 flex items-center gap-3">
+                    <i class="fas fa-comments text-primary"></i>
+                    <span class="text-muted">Office Hours Available</span>
+                </div>
+                <div class="card px-6 py-4 flex items-center gap-3">
+                    <i class="fas fa-envelope text-secondary"></i>
+                    <span class="text-muted">Contact via Email</span>
+                </div>
+            </div>
+            
+            <div class="highlight-box" style="background: linear-gradient(135deg, hsla(192, 91%, 50%, 0.1), hsla(270, 70%, 60%, 0.1), hsla(168, 76%, 42%, 0.1)); border: 1px solid hsla(192, 91%, 50%, 0.2); max-width: 600px; margin: 0 auto;">
+                <div class="flex items-start gap-3 text-left">
+                    <i class="fas fa-heart text-destructive"></i>
+                    <p><strong>Remember:</strong> Reasoning models are powerful tools, but always verify critical decisions with domain expertise!</p>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-sm text-muted">
+                <p class="mb-2 font-medium">Next Steps</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="badge">Complete Exercise</span>
+                    <span class="badge badge-secondary">Read DeepSeek-R1</span>
+                    <span class="badge badge-accent">Experiment with HuggingFace</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Controls -->
+    <nav class="nav-controls">
+        <button class="nav-btn prev" aria-label="Previous slide">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+        </button>
+        
+        <div class="nav-dots">
+            <button class="nav-dot active"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+            <button class="nav-dot"></button>
+        </div>
+        
+        <button class="nav-btn next" aria-label="Next slide">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+    </nav>
+    
+    <!-- Keyboard hints -->
+    <div class="kbd-hints">
+        <span class="kbd">←</span>
+        <span class="kbd">→</span>
+        <span>Navigate</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
