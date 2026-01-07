@@ -119,6 +119,9 @@ frontend:
         - working: true
           agent: "testing"
           comment: "✅ PASSED: Title slide loads correctly with 'Reasoning Models From LLM Foundations to NOC Automation', shows '29 Slides' badge, navigation arrows visible, slide counter shows '1 / 29'"
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED: Updated to 35 slides - Title slide now correctly shows '35 Slides' badge, slide counter shows '1 / 35', all navigation elements working"
 
   - task: "Keyboard Navigation"
     implemented: true
@@ -134,6 +137,9 @@ frontend:
         - working: true
           agent: "testing"
           comment: "✅ PASSED: Right arrow key advances slides (1→2), left arrow key goes back (2→1), slide counter updates correctly"
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED: Keyboard navigation works perfectly with 35 slides - Home/End keys navigate to first/last slide, arrow keys work smoothly"
 
   - task: "Vendor Approaches Slides"
     implemented: true
@@ -179,6 +185,9 @@ frontend:
         - working: true
           agent: "testing"
           comment: "✅ PASSED: Hamburger menu opens correctly, shows all sections including 'Vendor Approaches' and 'CoT Evolution', direct navigation to slides works (e.g., clicking 'DeepSeek Approach' navigates to slide 15)"
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED: Sidebar now includes 'DeepSeek Deep Dive' section with all 6 slides (R1-Zero, 4-Stage Pipeline, Aha Moment, Distillation Results, Model Family Evolution, What Didn't Work). Direct navigation works perfectly."
 
   - task: "Progress Indicators"
     implemented: true
@@ -194,6 +203,33 @@ frontend:
         - working: true
           agent: "testing"
           comment: "✅ PASSED: Progress bar visible at top and updates during navigation. Slide counter shows correct format (e.g., '14 / 29'). Minor: Slide dots at bottom not clearly visible in desktop view but progress indicators working overall"
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED: Progress indicators updated for 35 slides - counter shows correct format (e.g., '33 / 35'), progress bar updates correctly"
+
+  - task: "DeepSeek Deep Dive Section"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/slides/"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED: All 6 DeepSeek Deep Dive slides (19-24) working perfectly. Slide 19 shows AIME results (15.6% → 71.0% → 86.7%). Slide 20 displays 4-stage pipeline. Slide 21 shows step 8,000 Aha Moment. Slide 22 shows distillation comparison (47.0% vs 72.6%). Slide 23 displays model timeline table. Slide 24 shows MCTS, PRM, R1-Zero limitations."
+
+  - task: "Paper References Slide"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/slides/PaperReferencesSlide.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED: Paper References slide (33) accessible via sidebar navigation. Shows Core DeepSeek Papers, Foundational Papers, and Official Resources sections. Contains DeepSeek-R1, DeepSeek-V3, DeepSeekMath papers plus foundational works and official resources (GitHub, HuggingFace, API docs)."
 
 metadata:
   created_by: "testing_agent"
