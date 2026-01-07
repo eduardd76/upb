@@ -18,6 +18,16 @@ import TreeOfThoughtsSlide from './slides/TreeOfThoughtsSlide';
 import RLVRSlide from './slides/RLVRSlide';
 import GRPOSlide from './slides/GRPOSlide';
 import InferenceComputeSlide from './slides/InferenceComputeSlide';
+// Vendor Comparison Slides
+import VendorComparisonSlide from './slides/VendorComparisonSlide';
+import DeepSeekApproachSlide from './slides/DeepSeekApproachSlide';
+import OpenAIApproachSlide from './slides/OpenAIApproachSlide';
+import OtherVendorsSlide from './slides/OtherVendorsSlide';
+import ComparisonTableSlide from './slides/ComparisonTableSlide';
+// CoT Evolution Slides
+import CoTPretrainingSlide from './slides/CoTPretrainingSlide';
+import AhaMomentSlide from './slides/AhaMomentSlide';
+// Remaining slides
 import NOCApplicationsSlide from './slides/NOCApplicationsSlide';
 import ConfigGenerationSlide from './slides/ConfigGenerationSlide';
 import LimitationsSlide from './slides/LimitationsSlide';
