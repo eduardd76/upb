@@ -731,3 +731,402 @@ Solution:"""</span></pre>
     </section>
 
     <!-- Continue in next part due to length... -->
+
+    <!-- SLIDE 11: RLVR Paradigm -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">RLVR: Reinforcement Learning with Verifiable Rewards</h1>
+            <p class="slide-subtitle">The paradigm shift from human feedback to verifiable rewards</p>
+            
+            <div class="grid grid-2 mb-8">
+                <div class="card" style="border-color: var(--border);">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--muted-foreground);"></div>
+                        <h3 class="font-semibold">RLHF (Traditional)</h3>
+                    </div>
+                    <div class="text-sm" style="line-height: 2;">
+                        <p><span class="text-muted">Problem:</span> "Write a helpful email"</p>
+                        <p><span class="text-muted">Reward:</span> <span class="text-chart-4">Human preference (subjective)</span></p>
+                        <p><span class="text-muted">Scale:</span> ~10K examples</p>
+                        <p><span class="text-muted">Result:</span> Aligned, but not necessarily reasoning</p>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-xs text-muted">
+                        <i class="fas fa-times-circle text-destructive"></i>
+                        Limited by human annotation cost
+                    </div>
+                </div>
+                
+                <div class="card" style="border-color: hsla(168, 76%, 42%, 0.5);">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--accent);"></div>
+                        <h3 class="font-semibold">RLVR (New)</h3>
+                    </div>
+                    <div class="text-sm" style="line-height: 2;">
+                        <p><span class="text-muted">Problem:</span> "Solve: x + 5 = 12"</p>
+                        <p><span class="text-muted">Reward:</span> <span class="text-accent">Correctness check (objective)</span></p>
+                        <p><span class="text-muted">Scale:</span> Millions (automatic)</p>
+                        <p><span class="text-muted">Result:</span> <span class="text-accent">Reasoning capabilities emerge</span></p>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-xs text-accent">
+                        <i class="fas fa-check-circle"></i>
+                        Unlimited synthetic data generation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="font-semibold mb-4">Why RLVR Works for Reasoning</h3>
+                <div class="grid grid-4">
+                    <div style="text-align: center;">
+                        <div class="number-circle number-circle-primary" style="margin: 0 auto 0.75rem;">1</div>
+                        <p class="font-semibold text-sm">Verifiable Domains</p>
+                        <p class="text-xs text-muted">Math, code, logic have objective answers</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="number-circle number-circle-primary" style="margin: 0 auto 0.75rem;">2</div>
+                        <p class="font-semibold text-sm">Automatic Reward</p>
+                        <p class="text-xs text-muted">No human labeling needed</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="number-circle number-circle-primary" style="margin: 0 auto 0.75rem;">3</div>
+                        <p class="font-semibold text-sm">Exploration</p>
+                        <p class="text-xs text-muted">Model learns to "think" through problems</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="number-circle number-circle-primary" style="margin: 0 auto 0.75rem;">4</div>
+                        <p class="font-semibold text-sm">CoT Emerges</p>
+                        <p class="text-xs text-muted">Intermediate steps improve reward</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 12: GRPO Algorithm -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">GRPO Algorithm</h1>
+            <p class="slide-subtitle">Group Relative Policy Optimization - Simpler and more stable than PPO</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 class="font-semibold mb-4">Why GRPO over PPO?</h3>
+                    
+                    <div class="card mb-4">
+                        <p class="text-sm text-muted">Traditional PPO requires:</p>
+                        <ul class="text-sm text-muted mt-2">
+                            <li class="flex items-center gap-2"><div class="bullet bullet-destructive" style="margin-top: 0;"></div> Separate critic network</li>
+                            <li class="flex items-center gap-2"><div class="bullet bullet-destructive" style="margin-top: 0;"></div> Complex advantage calculation</li>
+                            <li class="flex items-center gap-2"><div class="bullet bullet-destructive" style="margin-top: 0;"></div> Clipping mechanism</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card" style="border-color: hsla(168, 76%, 42%, 0.3);">
+                        <p class="text-sm text-accent">GRPO simplifies:</p>
+                        <ul class="text-sm text-muted mt-2">
+                            <li class="flex items-center gap-2"><div class="bullet bullet-accent" style="margin-top: 0;"></div> No critic network needed</li>
+                            <li class="flex items-center gap-2"><div class="bullet bullet-accent" style="margin-top: 0;"></div> Direct batch comparison</li>
+                            <li class="flex items-center gap-2"><div class="bullet bullet-accent" style="margin-top: 0;"></div> More stable for LLMs</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box highlight-primary">
+                        <p class="text-sm font-medium">Key Innovation</p>
+                        <p class="text-sm text-muted">Group-relative advantages: normalize rewards within batch.</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dot code-dot-red"></div>
+                            <div class="code-dot code-dot-yellow"></div>
+                            <div class="code-dot code-dot-green"></div>
+                            <span class="code-title">grpo.py</span>
+                        </div>
+                        <div class="code-content">
+<pre><span class="kw">def</span> <span class="fn">grpo_loss</span>(log_probs, ref_log_probs, rewards, beta=<span class="num">0.01</span>):
+    <span class="cmt"># Group-relative advantages</span>
+    advantages = (rewards - rewards.<span class="fn">mean</span>()) / (rewards.<span class="fn">std</span>() + <span class="num">1e-8</span>)
+    
+    <span class="cmt"># KL divergence penalty</span>
+    kl = (log_probs.<span class="fn">exp</span>() * (log_probs - ref_log_probs)).<span class="fn">sum</span>()
+    
+    <span class="cmt"># Combined loss</span>
+    loss = -(advantages * log_probs).<span class="fn">mean</span>() + beta * kl.<span class="fn">mean</span>()
+    
+    <span class="kw">return</span> loss</pre>
+                        </div>
+                    </div>
+                    
+                    <div class="card mt-4">
+                        <h4 class="font-semibold mb-3">GRPO Innovations (2025)</h4>
+                        <div class="text-sm" style="line-height: 2;">
+                            <p><span class="text-primary">1.</span> <span class="text-muted">Zero-gradient filtering - Skip vanishing gradients</span></p>
+                            <p><span class="text-primary">2.</span> <span class="text-muted">Active sampling - Prioritize hard examples</span></p>
+                            <p><span class="text-primary">3.</span> <span class="text-muted">Token-level rewards - Credit each reasoning step</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 13: Inference Compute -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Inference-Time Compute Scaling</h1>
+            <p class="slide-subtitle">More compute at inference = better answers, but at what cost?</p>
+            
+            <div class="table-container card mb-8">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Priority</th>
+                            <th>Method</th>
+                            <th>Samples</th>
+                            <th>Time</th>
+                            <th>Accuracy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="flex items-center gap-2"><i class="fas fa-bolt text-accent"></i> Fast</span></td>
+                            <td class="text-muted">Greedy</td>
+                            <td class="font-mono text-muted">1</td>
+                            <td class="font-mono text-accent">1s</td>
+                            <td class="font-mono text-muted">70%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="flex items-center gap-2"><i class="fas fa-balance-scale text-chart-4"></i> Balanced</span></td>
+                            <td class="text-muted">Self-consistency</td>
+                            <td class="font-mono text-muted">3</td>
+                            <td class="font-mono text-chart-4">10s</td>
+                            <td class="font-mono text-chart-4">90%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="flex items-center gap-2"><i class="fas fa-clock text-primary"></i> Accurate</span></td>
+                            <td class="text-muted">Tree-of-thoughts</td>
+                            <td class="font-mono text-muted">10</td>
+                            <td class="font-mono text-primary">50s</td>
+                            <td class="font-mono text-primary">95%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card">
+                <h3 class="font-semibold mb-4">NOC Strategy</h3>
+                <div class="grid grid-3">
+                    <div class="p-4" style="background: hsla(168, 76%, 42%, 0.1); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem;">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-bolt text-accent"></i>
+                            <span class="font-semibold">Routine Monitoring</span>
+                        </div>
+                        <p class="text-sm text-muted">Use fast greedy decoding for constant health checks</p>
+                        <div class="mt-3 text-xs text-accent">Method: Greedy (1 sample)</div>
+                    </div>
+                    
+                    <div class="p-4" style="background: hsla(45, 93%, 58%, 0.1); border: 1px solid hsla(45, 93%, 58%, 0.3); border-radius: 0.5rem;">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-balance-scale text-chart-4"></i>
+                            <span class="font-semibold">Active Incident</span>
+                        </div>
+                        <p class="text-sm text-muted">Balance speed and accuracy during live issues</p>
+                        <div class="mt-3 text-xs text-chart-4">Method: Self-consistency (3-5)</div>
+                    </div>
+                    
+                    <div class="p-4" style="background: hsla(192, 91%, 50%, 0.1); border: 1px solid hsla(192, 91%, 50%, 0.3); border-radius: 0.5rem;">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-clock text-primary"></i>
+                            <span class="font-semibold">Root Cause Analysis</span>
+                        </div>
+                        <p class="text-sm text-muted">Maximum accuracy for post-incident review</p>
+                        <div class="mt-3 text-xs text-primary">Method: Tree-of-thoughts (10+)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 14: NOC Applications -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">NOC Applications: Root Cause Analysis</h1>
+            <p class="slide-subtitle">Practical applications of reasoning models in Network Operations</p>
+            
+            <div class="card mb-6" style="border-color: hsla(0, 84%, 60%, 0.3);">
+                <div class="flex items-center gap-3 mb-4">
+                    <i class="fas fa-exclamation-triangle text-destructive"></i>
+                    <span class="font-semibold">Alert: BGP Route Overflow</span>
+                    <span class="badge">HIGH SEVERITY</span>
+                </div>
+                <p class="text-sm text-muted">Border router receiving <span class="text-destructive font-mono">850K</span> BGP routes (normal: ~100K)</p>
+            </div>
+            
+            <div class="grid grid-2">
+                <div class="flex flex-col gap-4">
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="number-circle number-circle-primary">1</div>
+                            <span class="font-semibold">Symptom Analysis</span>
+                        </div>
+                        <p class="text-sm text-muted">8.5x increase in routing table size. Layer 3 (Network Layer) issue.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="number-circle number-circle-primary">2</div>
+                            <span class="font-semibold">Hypothesis Generation</span>
+                        </div>
+                        <ul class="text-sm text-muted">
+                            <li><span class="text-accent">a)</span> BGP route leak from peer AS</li>
+                            <li class="text-muted" style="opacity: 0.5;">b) BGP hijack attack</li>
+                            <li class="text-muted" style="opacity: 0.5;">c) Internal misconfiguration</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="number-circle number-circle-primary">3</div>
+                            <span class="font-semibold">Evidence Evaluation</span>
+                        </div>
+                        <div class="text-sm">
+                            <p class="text-muted"><span class="text-accent">✓</span> Routes originated from AS65001</p>
+                            <p class="text-muted"><span class="text-accent">✓</span> No prefix filter on peer session</p>
+                            <p class="text-muted"><span class="text-accent">✓</span> Recent config change matches timing</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col gap-4">
+                    <div class="card" style="border-color: hsla(168, 76%, 42%, 0.3);">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i class="fas fa-search text-accent"></i>
+                            <span class="font-semibold">Root Cause</span>
+                        </div>
+                        <p>BGP route leak from AS65001</p>
+                        <div class="mt-2 flex items-center gap-2">
+                            <span class="text-sm text-muted">Confidence:</span>
+                            <span class="font-mono text-accent">95%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="border-color: hsla(192, 91%, 50%, 0.3);">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i class="fas fa-wrench text-primary"></i>
+                            <span class="font-semibold">Solution</span>
+                        </div>
+                        <div class="text-sm font-mono text-muted" style="line-height: 1.8;">
+                            <p class="text-primary"># Apply strict prefix filter</p>
+                            <p>ip prefix-list AS65001-INBOUND permit 203.0.113.0/24</p>
+                            <p>ip prefix-list AS65001-INBOUND deny 0.0.0.0/0 le 32</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-shield-alt text-secondary"></i>
+                            <span class="font-semibold">Prevention</span>
+                        </div>
+                        <ul class="text-sm text-muted">
+                            <li>• Implement IRR-based filter generation</li>
+                            <li>• Add max-prefix limit</li>
+                            <li>• Enable RPKI validation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 15: Config Generation -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="slide-title">Configuration Generation & Validation</h1>
+            <p class="slide-subtitle">Generate and validate network configurations using reasoning</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 class="font-semibold mb-4">Requirements Input</h3>
+                    <div class="card font-mono text-sm mb-4">
+                        <p><span class="text-primary">vendor:</span> <span class="text-accent">"Cisco IOS-XE"</span></p>
+                        <p><span class="text-primary">device_type:</span> <span class="text-accent">"access_switch"</span></p>
+                        <p><span class="text-primary">management_vlan:</span> <span class="text-chart-4">10</span></p>
+                        <p><span class="text-primary">data_vlans:</span> [<span class="text-chart-4">20, 30, 40</span>]</p>
+                        <p><span class="text-primary">security:</span></p>
+                        <p style="padding-left: 1rem;"><span class="text-secondary">port_security:</span> <span class="text-accent">true</span></p>
+                        <p style="padding-left: 1rem;"><span class="text-secondary">dhcp_snooping:</span> <span class="text-accent">true</span></p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4 class="font-semibold mb-3">Validation Result</h4>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center justify-between p-2" style="background: hsla(0, 84%, 60%, 0.1); border-radius: 0.5rem;">
+                                <span class="text-sm text-muted">Passwords not encrypted</span>
+                                <span class="text-xs font-medium text-destructive">CRITICAL</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2" style="background: hsla(0, 84%, 60%, 0.1); border-radius: 0.5rem;">
+                                <span class="text-sm text-muted">SSH not configured</span>
+                                <span class="text-xs font-medium text-destructive">CRITICAL</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2" style="background: hsla(45, 93%, 58%, 0.1); border-radius: 0.5rem;">
+                                <span class="text-sm text-muted">Weak passwords detected</span>
+                                <span class="text-xs font-medium text-chart-4">WARNING</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2" style="background: hsla(168, 76%, 42%, 0.1); border-radius: 0.5rem;">
+                                <span class="text-sm text-muted">VLANs configured correctly</span>
+                                <span class="text-xs font-medium text-accent">PASS</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-sm text-muted">Score:</span>
+                            <span class="font-mono text-xl text-chart-4">61/100</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Generated Configuration</h3>
+                    <div class="code-block" style="max-height: 400px; overflow-y: auto;">
+                        <div class="code-header">
+                            <div class="code-dot code-dot-red"></div>
+                            <div class="code-dot code-dot-yellow"></div>
+                            <div class="code-dot code-dot-green"></div>
+                            <span class="code-title">switch_config.txt</span>
+                        </div>
+                        <div class="code-content">
+<pre><span class="cmt">! VLANs</span>
+vlan 10
+ name MANAGEMENT
+vlan 20
+ name DATA-DEPT-A
+
+<span class="cmt">! Spanning Tree</span>
+spanning-tree mode rapid-pvst
+spanning-tree portfast default
+
+<span class="cmt">! DHCP Snooping</span>
+ip dhcp snooping
+ip dhcp snooping vlan 20,30,40
+
+<span class="cmt">! Uplink config (trunk)</span>
+interface range Gi1/0/1-2
+ description UPLINK_TO_CORE
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ ip dhcp snooping trust
+
+<span class="cmt">! Access ports</span>
+interface range Gi1/0/3-48
+ description ACCESS_PORT
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security max 3</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
