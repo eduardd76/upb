@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 9: Self-Consistency - Reasoning Models</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="progress-bar" style="width: 40.9%"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    
+    <div class="page">
+        <header class="header">
+            <div class="header-title"><a href="index.html" style="color: var(--muted-foreground);"><i class="fas fa-home"></i></a><strong>Reasoning Models</strong></div>
+            <div class="slide-counter">9 / 22</div>
+        </header>
+        
+        <div class="content">
+            <h1 class="slide-title">Self-Consistency</h1>
+            <p class="slide-subtitle">Generate multiple reasoning paths and vote on the answer</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 class="font-semibold mb-4">Technique</h3>
+                    <div class="card mb-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-code-branch text-primary"></i>
+                            <div>
+                                <p class="font-semibold">Multiple Reasoning Paths</p>
+                                <p class="text-sm text-muted">Generate 5+ different reasoning chains with temperature sampling</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-vote-yea text-secondary"></i>
+                            <div>
+                                <p class="font-semibold">Vote on Answer</p>
+                                <p class="text-sm text-muted">Select the most consistent answer across paths</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-chart-bar text-accent"></i>
+                            <div>
+                                <p class="font-semibold">Confidence Score</p>
+                                <p class="text-sm text-muted">Agreement ratio indicates reliability</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="highlight-box" style="background: hsla(45, 93%, 58%, 0.1); border: 1px solid hsla(45, 93%, 58%, 0.2);">
+                        <p class="text-sm"><strong style="color: var(--chart-4);">Trade-off:</strong> Higher accuracy vs. 5x compute cost</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h4 class="font-semibold mb-4">NOC Incident Analysis</h4>
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center justify-between" style="padding: 0.75rem; background: hsla(168, 76%, 42%, 0.1); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem;">
+                            <span class="text-sm"><span class="text-muted">Path 1:</span> Network interface errors</span>
+                            <span class="text-accent">✓</span>
+                        </div>
+                        <div class="flex items-center justify-between" style="padding: 0.75rem; background: var(--muted); border: 1px solid var(--border); border-radius: 0.5rem;">
+                            <span class="text-sm text-muted">Path 2: Network connectivity issue</span>
+                        </div>
+                        <div class="flex items-center justify-between" style="padding: 0.75rem; background: hsla(168, 76%, 42%, 0.1); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem;">
+                            <span class="text-sm"><span class="text-muted">Path 3:</span> Network interface errors</span>
+                            <span class="text-accent">✓</span>
+                        </div>
+                        <div class="flex items-center justify-between" style="padding: 0.75rem; background: hsla(168, 76%, 42%, 0.1); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem;">
+                            <span class="text-sm"><span class="text-muted">Path 4:</span> High error rate on interface</span>
+                            <span class="text-accent">✓</span>
+                        </div>
+                        <div class="flex items-center justify-between" style="padding: 0.75rem; background: hsla(168, 76%, 42%, 0.1); border: 1px solid hsla(168, 76%, 42%, 0.3); border-radius: 0.5rem;">
+                            <span class="text-sm"><span class="text-muted">Path 5:</span> Network interface errors</span>
+                            <span class="text-accent">✓</span>
+                        </div>
+                    </div>
+                    <div class="highlight-box highlight-accent mt-4" style="margin-bottom: 0;">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-muted">Root Cause</p>
+                                <p class="font-semibold">Network interface errors</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <p class="text-sm text-muted">Confidence</p>
+                                <p class="font-semibold text-accent text-2xl">80%</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-muted mt-2">4/5 reasoning paths agreed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="nav-footer">
+            <a href="slide-08.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous</a>
+            <a href="index.html" class="nav-btn"><i class="fas fa-th"></i> All Slides</a>
+            <a href="slide-10.html" class="nav-btn">Next <i class="fas fa-arrow-right"></i></a>
+        </nav>
+    </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 5: Training Pipeline - Reasoning Models</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="progress-bar" style="width: 22.7%"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    
+    <div class="page">
+        <header class="header">
+            <div class="header-title"><a href="index.html" style="color: var(--muted-foreground);"><i class="fas fa-home"></i></a><strong>LLM Foundations</strong></div>
+            <div class="slide-counter">5 / 22</div>
+        </header>
+        
+        <div class="content">
+            <h1 class="slide-title">Training Pipeline Evolution</h1>
+            <p class="slide-subtitle">The evolution from base models to reasoning capabilities</p>
+            
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-8">
+                <div class="card" style="padding: 1rem 1.5rem; text-align: center;">
+                    <div class="font-semibold">Pre-training</div>
+                    <div class="text-xs text-muted">Next Token Prediction</div>
+                </div>
+                <i class="fas fa-arrow-right text-muted"></i>
+                <div class="card" style="padding: 1rem 1.5rem; text-align: center;">
+                    <div class="font-semibold">Instruction Tuning</div>
+                    <div class="text-xs text-muted">Follow Instructions</div>
+                </div>
+                <i class="fas fa-arrow-right text-muted"></i>
+                <div class="card" style="padding: 1rem 1.5rem; text-align: center;">
+                    <div class="font-semibold">RLHF</div>
+                    <div class="text-xs text-muted">Human Alignment</div>
+                </div>
+                <i class="fas fa-arrow-right text-muted"></i>
+                <div class="card" style="padding: 1rem 1.5rem; text-align: center; border-color: var(--accent);">
+                    <div class="font-semibold text-accent">RLVR</div>
+                    <div class="text-xs text-muted">Reasoning Emergence</div>
+                </div>
+            </div>
+            
+            <div class="table-container card mb-6">
+                <table>
+                    <thead>
+                        <tr><th>Method</th><th>Data Type</th><th>Scale</th><th>Output</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="font-semibold">Pre-training</td><td class="text-muted">Raw text</td><td class="text-muted">Billions of tokens</td><td class="text-muted">Base model</td></tr>
+                        <tr><td class="font-semibold">SFT</td><td class="text-muted">Instruction pairs</td><td class="text-muted">10K-100K</td><td class="text-muted">Assistant</td></tr>
+                        <tr><td class="font-semibold">RLHF</td><td class="text-muted">Human preferences</td><td class="text-muted">10K-50K</td><td class="text-muted">Aligned model</td></tr>
+                        <tr><td class="font-semibold text-accent">RLVR</td><td class="text-muted">Verifiable problems</td><td class="text-muted">Millions</td><td class="text-accent">Reasoning model</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="highlight-box highlight-accent">
+                <div class="flex items-start gap-4">
+                    <i class="fas fa-star text-accent"></i>
+                    <div>
+                        <p class="font-semibold">2025 Breakthrough</p>
+                        <p class="text-sm text-muted"><strong class="text-accent">DeepSeek R1</strong> demonstrated that reasoning emerges from RL on verifiable tasks, NOT just from scaling model size.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="nav-footer">
+            <a href="slide-04.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous</a>
+            <a href="index.html" class="nav-btn"><i class="fas fa-th"></i> All Slides</a>
+            <a href="slide-06.html" class="nav-btn">Next <i class="fas fa-arrow-right"></i></a>
+        </nav>
+    </div>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 10: Tree-of-Thoughts - Reasoning Models</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="progress-bar" style="width: 45.5%"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    
+    <div class="page">
+        <header class="header">
+            <div class="header-title"><a href="index.html" style="color: var(--muted-foreground);"><i class="fas fa-home"></i></a><strong>Reasoning Models</strong></div>
+            <div class="slide-counter">10 / 22</div>
+        </header>
+        
+        <div class="content">
+            <h1 class="slide-title">Tree-of-Thoughts (ToT)</h1>
+            <p class="slide-subtitle">Exploring multiple solution strategies before committing</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 class="font-semibold mb-4">Application: Network Design</h3>
+                    <div class="card mb-4">
+                        <p class="text-muted mb-4"><strong>Problem:</strong> "Design a high-availability network for a data center with 500 servers"</p>
+                        <div class="flex flex-col gap-3">
+                            <div style="padding: 0.75rem; background: var(--muted); border-radius: 0.5rem;">
+                                <p class="text-sm font-semibold">Approach 1: Traditional 3-tier</p>
+                                <p class="text-xs text-muted">Core-Aggregation-Access with HSRP/VSS</p>
+                            </div>
+                            <div style="padding: 0.75rem; background: hsla(168, 76%, 42%, 0.2); border: 1px solid var(--accent); border-radius: 0.5rem;">
+                                <p class="text-sm font-semibold">Approach 2: Spine-Leaf ✓</p>
+                                <p class="text-xs text-muted">8 spine, 32 leaf, BGP EVPN overlay</p>
+                            </div>
+                            <div style="padding: 0.75rem; background: var(--muted); border-radius: 0.5rem;">
+                                <p class="text-sm font-semibold">Approach 3: Hybrid</p>
+                                <p class="text-xs text-muted">Mix of traditional + fabric</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="highlight-box highlight-accent">
+                        <p class="text-sm"><strong class="text-accent">Selected:</strong> Spine-Leaf (Approach 2)</p>
+                        <p class="text-xs text-muted">Best balance of scalability and resilience</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h4 class="font-semibold mb-6 text-center">Decision Tree</h4>
+                    <div style="text-align: center;">
+                        <div class="badge mb-4">Network Design Problem</div>
+                        <div style="width: 2px; height: 1.5rem; background: var(--primary); margin: 0 auto;"></div>
+                        <div class="grid grid-3 gap-4 mt-4">
+                            <div style="padding: 0.75rem; background: var(--muted); border: 1px solid var(--border); border-radius: 0.5rem; text-align: center;">
+                                <p class="text-sm font-semibold">3-Tier</p>
+                                <p class="text-lg font-mono text-muted">75%</p>
+                                <i class="fas fa-times-circle text-muted"></i>
+                            </div>
+                            <div style="padding: 0.75rem; background: hsla(168, 76%, 42%, 0.2); border: 2px solid var(--accent); border-radius: 0.5rem; text-align: center;">
+                                <p class="text-sm font-semibold">Spine-Leaf</p>
+                                <p class="text-lg font-mono text-accent">92%</p>
+                                <i class="fas fa-check-circle text-accent"></i>
+                            </div>
+                            <div style="padding: 0.75rem; background: var(--muted); border: 1px solid var(--border); border-radius: 0.5rem; text-align: center;">
+                                <p class="text-sm font-semibold">Hybrid</p>
+                                <p class="text-lg font-mono text-muted">78%</p>
+                                <i class="fas fa-times-circle text-muted"></i>
+                            </div>
+                        </div>
+                        <div class="mt-6 text-xs text-muted" style="text-align: left;">
+                            <p class="mb-2 font-semibold">Evaluation Criteria:</p>
+                            <div class="grid grid-2 gap-2">
+                                <span>• Scalability</span><span>• Cost</span>
+                                <span>• Operational simplicity</span><span>• Failure resilience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box highlight-secondary mt-6">
+                <p class="text-sm"><strong class="text-secondary">Research Insight (2025):</strong> Tree-of-Thoughts and self-consistency improve accuracy by 15-30% but increase inference cost 3-5x.</p>
+            </div>
+        </div>
+        
+        <nav class="nav-footer">
+            <a href="slide-09.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous</a>
+            <a href="index.html" class="nav-btn"><i class="fas fa-th"></i> All Slides</a>
+            <a href="slide-11.html" class="nav-btn">Next <i class="fas fa-arrow-right"></i></a>
+        </nav>
+    </div>
+</body>
+</html>

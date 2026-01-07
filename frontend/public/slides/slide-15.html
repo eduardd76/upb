@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 15: Config Generation - Reasoning Models</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="progress-bar" style="width: 68.2%"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    
+    <div class="page">
+        <header class="header">
+            <div class="header-title"><a href="index.html" style="color: var(--muted-foreground);"><i class="fas fa-home"></i></a><strong>Applications</strong></div>
+            <div class="slide-counter">15 / 22</div>
+        </header>
+        
+        <div class="content">
+            <h1 class="slide-title">Configuration Generation & Validation</h1>
+            <p class="slide-subtitle">Generate and validate network configurations using reasoning</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3 class="font-semibold mb-4">Requirements Input</h3>
+                    <div class="card font-mono text-sm mb-4">
+                        <p><span class="text-primary">vendor:</span> <span class="text-accent">"Cisco IOS-XE"</span></p>
+                        <p><span class="text-primary">device_type:</span> <span class="text-accent">"access_switch"</span></p>
+                        <p><span class="text-primary">management_vlan:</span> <span style="color: var(--chart-4);">10</span></p>
+                        <p><span class="text-primary">data_vlans:</span> [<span style="color: var(--chart-4);">20, 30, 40</span>]</p>
+                        <p><span class="text-primary">security:</span></p>
+                        <p style="padding-left: 1rem;"><span class="text-secondary">port_security:</span> <span class="text-accent">true</span></p>
+                        <p style="padding-left: 1rem;"><span class="text-secondary">dhcp_snooping:</span> <span class="text-accent">true</span></p>
+                    </div>
+                    <div class="card">
+                        <h4 class="font-semibold mb-3">Validation Result</h4>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center justify-between" style="padding: 0.5rem; background: hsla(0, 84%, 60%, 0.1); border-radius: 0.5rem;">
+                                <span class="text-sm text-muted">Passwords not encrypted</span>
+                                <span class="text-xs font-semibold text-destructive">CRITICAL</span>
+                            </div>
+                            <div class="flex items-center justify-between" style="padding: 0.5rem; background: hsla(0, 84%, 60%, 0.1); border-radius: 0.5rem;">
+                                <span class="text-sm text-muted">SSH not configured</span>
+                                <span class="text-xs font-semibold text-destructive">CRITICAL</span>
+                            </div>
+                            <div class="flex items-center justify-between" style="padding: 0.5rem; background: hsla(45, 93%, 58%, 0.1); border-radius: 0.5rem;">
+                                <span class="text-sm text-muted">Weak passwords detected</span>
+                                <span class="text-xs font-semibold" style="color: var(--chart-4);">WARNING</span>
+                            </div>
+                            <div class="flex items-center justify-between" style="padding: 0.5rem; background: hsla(168, 76%, 42%, 0.1); border-radius: 0.5rem;">
+                                <span class="text-sm text-muted">VLANs configured correctly</span>
+                                <span class="text-xs font-semibold text-accent">PASS</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-sm text-muted">Score:</span>
+                            <span class="font-mono text-xl" style="color: var(--chart-4);">61/100</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Generated Configuration</h3>
+                    <div class="code-block" style="max-height: 380px; overflow-y: auto;">
+                        <div class="code-header">
+                            <div class="code-dot code-dot-red"></div>
+                            <div class="code-dot code-dot-yellow"></div>
+                            <div class="code-dot code-dot-green"></div>
+                            <span class="code-title">switch_config.txt</span>
+                        </div>
+                        <div class="code-content">
+<pre><span class="cmt">! VLANs</span>
+vlan 10
+ name MANAGEMENT
+vlan 20
+ name DATA-DEPT-A
+
+<span class="cmt">! Spanning Tree</span>
+spanning-tree mode rapid-pvst
+spanning-tree portfast default
+
+<span class="cmt">! DHCP Snooping</span>
+ip dhcp snooping
+ip dhcp snooping vlan 20,30,40
+
+<span class="cmt">! Uplink config (trunk)</span>
+interface range Gi1/0/1-2
+ description UPLINK_TO_CORE
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ ip dhcp snooping trust
+
+<span class="cmt">! Access ports</span>
+interface range Gi1/0/3-48
+ description ACCESS_PORT
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security max 3</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="nav-footer">
+            <a href="slide-14.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous</a>
+            <a href="index.html" class="nav-btn"><i class="fas fa-th"></i> All Slides</a>
+            <a href="slide-16.html" class="nav-btn">Next <i class="fas fa-arrow-right"></i></a>
+        </nav>
+    </div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 14: NOC Applications - Reasoning Models</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="progress-bar" style="width: 63.6%"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    
+    <div class="page">
+        <header class="header">
+            <div class="header-title"><a href="index.html" style="color: var(--muted-foreground);"><i class="fas fa-home"></i></a><strong>Applications</strong></div>
+            <div class="slide-counter">14 / 22</div>
+        </header>
+        
+        <div class="content">
+            <h1 class="slide-title">NOC Applications: Root Cause Analysis</h1>
+            <p class="slide-subtitle">Practical applications of reasoning models in Network Operations</p>
+            
+            <div class="card mb-6" style="border-color: hsla(0, 84%, 60%, 0.3);">
+                <div class="flex items-center gap-3 mb-4">
+                    <i class="fas fa-exclamation-triangle text-destructive"></i>
+                    <span class="font-semibold">Alert: BGP Route Overflow</span>
+                    <span class="badge">HIGH SEVERITY</span>
+                </div>
+                <p class="text-sm text-muted">Border router receiving <span class="text-destructive font-mono">850K</span> BGP routes (normal: ~100K)</p>
+            </div>
+            
+            <div class="grid grid-2">
+                <div class="flex flex-col gap-4">
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="number-circle number-circle-primary">1</div>
+                            <span class="font-semibold">Symptom Analysis</span>
+                        </div>
+                        <p class="text-sm text-muted">8.5x increase in routing table size. Layer 3 issue.</p>
+                    </div>
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="number-circle number-circle-primary">2</div>
+                            <span class="font-semibold">Hypothesis Generation</span>
+                        </div>
+                        <ul class="text-sm text-muted" style="list-style: none;">
+                            <li><span class="text-accent">a)</span> BGP route leak from peer AS</li>
+                            <li style="opacity: 0.5;">b) BGP hijack attack</li>
+                            <li style="opacity: 0.5;">c) Internal misconfiguration</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="number-circle number-circle-primary">3</div>
+                            <span class="font-semibold">Evidence Evaluation</span>
+                        </div>
+                        <div class="text-sm">
+                            <p class="text-muted"><span class="text-accent">✓</span> Routes from AS65001</p>
+                            <p class="text-muted"><span class="text-accent">✓</span> No prefix filter on peer</p>
+                            <p class="text-muted"><span class="text-accent">✓</span> Recent config change matches</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <div class="card" style="border-color: hsla(168, 76%, 42%, 0.3);">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i class="fas fa-search text-accent"></i>
+                            <span class="font-semibold">Root Cause</span>
+                        </div>
+                        <p>BGP route leak from AS65001</p>
+                        <p class="text-sm text-muted mt-2">Confidence: <span class="font-mono text-accent">95%</span></p>
+                    </div>
+                    <div class="card" style="border-color: hsla(192, 91%, 50%, 0.3);">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i class="fas fa-wrench text-primary"></i>
+                            <span class="font-semibold">Solution</span>
+                        </div>
+                        <div class="text-xs font-mono text-muted" style="line-height: 1.8;">
+                            <p class="text-primary"># Apply strict prefix filter</p>
+                            <p>ip prefix-list AS65001-IN permit 203.0.113.0/24</p>
+                            <p>ip prefix-list AS65001-IN deny 0.0.0.0/0 le 32</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-shield-alt text-secondary"></i>
+                            <span class="font-semibold">Prevention</span>
+                        </div>
+                        <ul class="text-sm text-muted" style="list-style: none;">
+                            <li>• Implement IRR-based filter generation</li>
+                            <li>• Add max-prefix limit</li>
+                            <li>• Enable RPKI validation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="nav-footer">
+            <a href="slide-13.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous</a>
+            <a href="index.html" class="nav-btn"><i class="fas fa-th"></i> All Slides</a>
+            <a href="slide-15.html" class="nav-btn">Next <i class="fas fa-arrow-right"></i></a>
+        </nav>
+    </div>
+</body>
+</html>

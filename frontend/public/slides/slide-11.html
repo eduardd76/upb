@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 11: RLVR Paradigm - Reasoning Models</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="progress-bar" style="width: 50%"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    
+    <div class="page">
+        <header class="header">
+            <div class="header-title"><a href="index.html" style="color: var(--muted-foreground);"><i class="fas fa-home"></i></a><strong>Training</strong></div>
+            <div class="slide-counter">11 / 22</div>
+        </header>
+        
+        <div class="content">
+            <h1 class="slide-title">RLVR: Reinforcement Learning with Verifiable Rewards</h1>
+            <p class="slide-subtitle">The paradigm shift from human feedback to verifiable rewards</p>
+            
+            <div class="grid grid-2 mb-8">
+                <div class="card" style="border-color: var(--border);">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--muted-foreground);"></div>
+                        <h3 class="font-semibold">RLHF (Traditional)</h3>
+                    </div>
+                    <div class="text-sm" style="line-height: 2;">
+                        <p><span class="text-muted">Problem:</span> "Write a helpful email"</p>
+                        <p><span class="text-muted">Reward:</span> <span style="color: var(--chart-4);">Human preference (subjective)</span></p>
+                        <p><span class="text-muted">Scale:</span> ~10K examples</p>
+                        <p><span class="text-muted">Result:</span> Aligned, but not necessarily reasoning</p>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-xs text-muted">
+                        <i class="fas fa-times-circle text-destructive"></i>
+                        Limited by human annotation cost
+                    </div>
+                </div>
+                
+                <div class="card" style="border-color: hsla(168, 76%, 42%, 0.5);">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--accent);"></div>
+                        <h3 class="font-semibold">RLVR (New)</h3>
+                    </div>
+                    <div class="text-sm" style="line-height: 2;">
+                        <p><span class="text-muted">Problem:</span> "Solve: x + 5 = 12"</p>
+                        <p><span class="text-muted">Reward:</span> <span class="text-accent">Correctness check (objective)</span></p>
+                        <p><span class="text-muted">Scale:</span> Millions (automatic)</p>
+                        <p><span class="text-muted">Result:</span> <span class="text-accent">Reasoning capabilities emerge</span></p>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-xs text-accent">
+                        <i class="fas fa-check-circle"></i>
+                        Unlimited synthetic data generation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="font-semibold mb-4">Why RLVR Works for Reasoning</h3>
+                <div class="grid grid-4">
+                    <div class="text-center">
+                        <div class="number-circle number-circle-primary" style="margin: 0 auto 0.75rem;">1</div>
+                        <p class="font-semibold text-sm">Verifiable Domains</p>
+                        <p class="text-xs text-muted">Math, code, logic have objective answers</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="number-circle number-circle-primary" style="margin: 0 auto 0.75rem;">2</div>
+                        <p class="font-semibold text-sm">Automatic Reward</p>
+                        <p class="text-xs text-muted">No human labeling needed</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="number-circle number-circle-primary" style="margin: 0 auto 0.75rem;">3</div>
+                        <p class="font-semibold text-sm">Exploration</p>
+                        <p class="text-xs text-muted">Model learns to "think"</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="number-circle number-circle-primary" style="margin: 0 auto 0.75rem;">4</div>
+                        <p class="font-semibold text-sm">CoT Emerges</p>
+                        <p class="text-xs text-muted">Intermediate steps improve reward</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="nav-footer">
+            <a href="slide-10.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous</a>
+            <a href="index.html" class="nav-btn"><i class="fas fa-th"></i> All Slides</a>
+            <a href="slide-12.html" class="nav-btn">Next <i class="fas fa-arrow-right"></i></a>
+        </nav>
+    </div>
+</body>
+</html>
