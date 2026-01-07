@@ -43,7 +43,7 @@ const TitleSlide = () => {
             2 Hours
           </span>
           <span className="tech-badge secondary">
-            29 Slides
+            35 Slides
           </span>
           <span className="tech-badge accent">
             Hands-On Labs
