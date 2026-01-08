@@ -127,7 +127,8 @@ def create_presentation():
     p.alignment = PP_ALIGN.CENTER
     
     add_subtitle(slide, "Master-Level Course • Politehnica Bucharest", 3.8, font_size=24)
-    add_subtitle(slide, "35 Slides • 2 Hours • Hands-On Labs", 4.5, font_size=18, color=PRIMARY)
+    add_subtitle(slide, "Eduard Dulharu", 4.5, font_size=22, color=TEXT_WHITE)
+    add_subtitle(slide, "CTO vExpertAI GmbH • Munich, Germany", 5.0, font_size=18, color=PRIMARY)
     
     # ========== SLIDE 2: Learning Objectives ==========
     slide = prs.slides.add_slide(blank_layout)
