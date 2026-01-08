@@ -313,8 +313,8 @@ def create_presentation():
         ("DeepSeek", "Pure RL", PRIMARY),
         ("OpenAI", "RLHF + Process", SECONDARY),
         ("Google", "Prompting", ACCENT),
-        ("Microsoft", "Synthetic Data", RgbColor(234, 179, 8)),
-        ("Alibaba", "Self-Improve", RgbColor(236, 72, 153))
+        ("Microsoft", "Synthetic Data", RGBColor(234, 179, 8)),
+        ("Alibaba", "Self-Improve", RGBColor(236, 72, 153))
     ]
     
     for i, (name, approach, color) in enumerate(vendors):
@@ -355,9 +355,9 @@ def create_presentation():
     
     add_card(slide, "Google - Scale & Prompting", "Reasoning is emergent at >100B params\nFew-shot prompting unlocks latent capabilities\nNo training modification needed", 0.5, 2, 4, 2.8, ACCENT)
     
-    add_card(slide, "Microsoft - Synthetic Data", "Quality over quantity\nPhi-4: 14B beats much larger models\nStrategic curriculum learning", 4.7, 2, 4, 2.8, RgbColor(234, 179, 8))
+    add_card(slide, "Microsoft - Synthetic Data", "Quality over quantity\nPhi-4: 14B beats much larger models\nStrategic curriculum learning", 4.7, 2, 4, 2.8, RGBColor(234, 179, 8))
     
-    add_card(slide, "Alibaba (Qwen) - Self-Improve", "Model generates training data\nIterative RM updates\nSelf-improvement through entire pipeline", 8.9, 2, 4, 2.8, RgbColor(236, 72, 153))
+    add_card(slide, "Alibaba (Qwen) - Self-Improve", "Model generates training data\nIterative RM updates\nSelf-improvement through entire pipeline", 8.9, 2, 4, 2.8, RGBColor(236, 72, 153))
     
     add_body_text(slide, "Common Thread: All recognize reasoning requires more than just scaling - the training recipe matters.", 0.5, 5.5, 12, 0.8, font_size=16, color=PRIMARY)
     
@@ -409,14 +409,14 @@ def create_presentation():
         ("1. Cold Start SFT", "Bootstrap readable reasoning\nThousands of curated CoT examples", PRIMARY),
         ("2. Reasoning RL", "Large-scale GRPO training\nMath, coding, science, logic", SECONDARY),
         ("3. Rejection Sampling", "600K reasoning + 200K other\nQuality-filtered SFT", ACCENT),
-        ("4. All-Scenario RL", "Final multi-objective GRPO\nRule + model rewards", RgbColor(234, 179, 8))
+        ("4. All-Scenario RL", "Final multi-objective GRPO\nRule + model rewards", RGBColor(234, 179, 8))
     ]
     
     for i, (title, content, color) in enumerate(stages):
         left = 0.3 + i * 3.2
         add_card(slide, title, content, left, 2, 3, 2.2, color)
     
-    add_card(slide, "R1-Zero Issues Fixed", "Poor readability, language mixing, weak non-reasoning performance", 0.5, 4.8, 6, 1.2, RgbColor(239, 68, 68))
+    add_card(slide, "R1-Zero Issues Fixed", "Poor readability, language mixing, weak non-reasoning performance", 0.5, 4.8, 6, 1.2, RGBColor(239, 68, 68))
     add_card(slide, "R1 Result", "Production-ready reasoning with human-friendly formatting", 7, 4.8, 5.5, 1.2, ACCENT)
     
     # ========== SLIDE 21: Aha Moment ==========
@@ -425,7 +425,7 @@ def create_presentation():
     add_title_text(slide, 'The "Aha Moment" Phenomenon', 0.5)
     add_subtitle(slide, "Emergence of self-reflection and error correction during RL training", 1.1)
     
-    add_card(slide, "What Happened at Step 8,000?", "• Sudden spike in 'wait' usage\n• Reflective vocabulary emerged\n  ('check', 'reevaluate', 'wait')\n• Self-correction behavior\n  (fixes own mistakes mid-reasoning)", 0.5, 2, 6, 3, RgbColor(234, 179, 8))
+    add_card(slide, "What Happened at Step 8,000?", "• Sudden spike in 'wait' usage\n• Reflective vocabulary emerged\n  ('check', 'reevaluate', 'wait')\n• Self-correction behavior\n  (fixes own mistakes mid-reasoning)", 0.5, 2, 6, 3, RGBColor(234, 179, 8))
     
     add_card(slide, "Example Trajectory", "Initial: 'Let me calculate... 24 × 3 = 72...'\n\n❌ Error: '...so the answer is 72.'\n\n💡 Aha: 'Wait, wait. Wait. That's an aha\nmoment I need to reevaluate...'\n\n✓ Correct: 'The correct answer is 48.'", 7, 2, 5.5, 3.5, ACCENT)
     
@@ -478,9 +478,9 @@ def create_presentation():
     add_title_text(slide, "What Didn't Work", 0.5)
     add_subtitle(slide, "Approaches that DeepSeek tried and abandoned during R1 development", 1.1)
     
-    add_card(slide, "Monte Carlo Tree Search ❌", "Problem: Token generation creates exponentially larger search spaces than games.\n• Value model training challenging\n• Branching factor too high\n• Compute overhead not justified", 0.5, 2, 4, 2.8, RgbColor(239, 68, 68))
+    add_card(slide, "Monte Carlo Tree Search ❌", "Problem: Token generation creates exponentially larger search spaces than games.\n• Value model training challenging\n• Branching factor too high\n• Compute overhead not justified", 0.5, 2, 4, 2.8, RGBColor(239, 68, 68))
     
-    add_card(slide, "Process Reward Models ⚠️", "Why DeepSeek avoided PRMs:\n1. Hard to define fine-grained steps\n2. Hard to verify intermediate correctness\n3. Susceptible to reward hacking", 4.7, 2, 4, 2.8, RgbColor(234, 179, 8))
+    add_card(slide, "Process Reward Models ⚠️", "Why DeepSeek avoided PRMs:\n1. Hard to define fine-grained steps\n2. Hard to verify intermediate correctness\n3. Susceptible to reward hacking", 4.7, 2, 4, 2.8, RGBColor(234, 179, 8))
     
     add_card(slide, "R1-Zero Limitations ⚠️", "Issues with pure RL:\n• Poor readability\n• Language mixing (CN/EN)\n• Weak non-reasoning tasks\n\n✓ Fixed by 4-stage pipeline", 8.9, 2, 4, 2.8, SECONDARY)
     
@@ -630,7 +630,7 @@ def create_presentation():
     ]
     
     for i, (title, url) in enumerate(resources):
-        add_card(slide, title, url, 0.5 + (i % 2) * 6.2, 2 + (i // 2) * 1.8, 5.8, 1.5, [PRIMARY, SECONDARY, ACCENT, RgbColor(234, 179, 8)][i])
+        add_card(slide, title, url, 0.5 + (i % 2) * 6.2, 2 + (i // 2) * 1.8, 5.8, 1.5, [PRIMARY, SECONDARY, ACCENT, RGBColor(234, 179, 8)][i])
     
     add_body_text(slide, "Recommendation: Start with R1-Distill-Qwen-7B or 14B - runs on consumer GPUs, surprisingly capable.", 0.5, 5.5, 12, 0.6, font_size=16, color=ACCENT)
     
