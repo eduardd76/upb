@@ -10,13 +10,13 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
 
 # Colors (dark theme)
-BG_COLOR = RgbColor(13, 17, 23)  # Dark background
-PRIMARY = RgbColor(56, 189, 248)  # Cyan
-SECONDARY = RgbColor(168, 85, 247)  # Purple
-ACCENT = RgbColor(52, 211, 153)  # Green
-TEXT_WHITE = RgbColor(255, 255, 255)
-TEXT_MUTED = RgbColor(156, 163, 175)
-CARD_BG = RgbColor(30, 41, 59)
+BG_COLOR = RGBColor(13, 17, 23)  # Dark background
+PRIMARY = RGBColor(56, 189, 248)  # Cyan
+SECONDARY = RGBColor(168, 85, 247)  # Purple
+ACCENT = RGBColor(52, 211, 153)  # Green
+TEXT_WHITE = RGBColor(255, 255, 255)
+TEXT_MUTED = RGBColor(156, 163, 175)
+CARD_BG = RGBColor(30, 41, 59)
 
 def set_slide_background(slide, color=BG_COLOR):
     """Set slide background color"""
