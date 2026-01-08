@@ -36,18 +36,12 @@ const TitleSlide = () => {
           Master-Level Course • Politehnica Bucharest
         </p>
         
-        {/* Course info */}
-        <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
-          <span className="tech-badge">
-            <Zap className="w-3 h-3 mr-1" />
-            2 Hours
-          </span>
-          <span className="tech-badge secondary">
-            35 Slides
-          </span>
-          <span className="tech-badge accent">
-            Hands-On Labs
-          </span>
+        {/* Course info - Speaker */}
+        <div className="flex flex-wrap items-center justify-center gap-4 mb-8">
+          <div className="text-center">
+            <p className="text-xl md:text-2xl font-semibold text-foreground">Eduard Dulharu</p>
+            <p className="text-base text-primary">CTO vExpertAI GmbH • Munich, Germany</p>
+          </div>
         </div>
         
         {/* Navigation hint */}
