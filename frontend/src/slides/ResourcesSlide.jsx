@@ -1,6 +1,6 @@
 import React from 'react';
 import SlideLayout, { SlideTitle, SlideContent } from '../components/SlideLayout';
-import { BookOpen, FileText, Code, ExternalLink, Github } from 'lucide-react';
+import { BookOpen, FileText, Code, ExternalLink } from 'lucide-react';
 
 const ResourcesSlide = () => {
   return (
@@ -90,18 +90,6 @@ const ResourcesSlide = () => {
               <p>pip install vllm transformers</p>
               <p className="text-chart-4 mt-3"># Network automation</p>
               <p>pip install netmiko napalm nornir</p>
-            </div>
-          </div>
-        </div>
-        
-        {/* Code repository */}
-        <div className="mt-6 slide-card border-primary/30">
-          <div className="flex items-center gap-3">
-            <Github className="w-6 h-6 text-primary" />
-            <div>
-              <p className="font-heading font-semibold text-foreground">Course Repository</p>
-              <p className="text-sm text-primary font-mono">github.com/politehnica-cs/reasoning-models-noc-2026</p>
-              <p className="text-xs text-muted-foreground mt-1">Includes all code examples, Jupyter notebooks, and evaluation benchmarks</p>
             </div>
           </div>
         </div>
