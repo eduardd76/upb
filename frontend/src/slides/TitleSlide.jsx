@@ -1,5 +1,5 @@
 import React from 'react';
-import { Brain, Cpu, Network, Zap } from 'lucide-react';
+import { Brain, Cpu, Network } from 'lucide-react';
 
 const TitleSlide = () => {
   return (
