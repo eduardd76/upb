@@ -621,7 +621,7 @@ def create_presentation():
     slide = prs.slides.add_slide(blank_layout)
     set_slide_background(slide)
     add_title_text(slide, "Resources", 0.5)
-    add_subtitle(slide, "Where to access models, code, and documentation", 1.1)
+    add_subtitle(slide, "Where to access models and documentation", 1.1)
     
     resources = [
         ("GitHub Repository", "github.com/deepseek-ai/DeepSeek-R1"),
@@ -638,13 +638,14 @@ def create_presentation():
     # ========== SLIDE 35: Thank You ==========
     slide = prs.slides.add_slide(blank_layout)
     set_slide_background(slide)
-    add_title_text(slide, "Thank You", 2, font_size=60)
+    add_title_text(slide, "Thank You", 1.5, font_size=60)
     
-    add_subtitle(slide, "Questions?", 3, font_size=36, color=PRIMARY)
+    add_subtitle(slide, "Questions?", 2.5, font_size=36, color=PRIMARY)
     
-    add_body_text(slide, "We've witnessed a paradigm shift: reasoning emerges from RL without human demonstration.\nThe practical implications for complex technical domains are significant.", 1, 4.5, 11, 1.2, font_size=18, color=TEXT_MUTED)
+    add_body_text(slide, "We've witnessed a paradigm shift: reasoning emerges from RL without human demonstration.\nThe practical implications for complex technical domains are significant.", 1, 3.5, 11, 1.2, font_size=18, color=TEXT_MUTED)
     
-    add_body_text(slide, "Models are open-source. Try them. Break them. Build on them.", 2.5, 6, 8, 0.5, font_size=16, color=ACCENT)
+    # vExpertAI hiring message
+    add_card(slide, "🚀 Join Us!", "vExpertAI is looking for internship collaborators\nto build the future of IT using AI!\n\nContact: ed@vexpertai.com", 2.5, 5, 8, 1.8, PRIMARY)
     
     return prs
 
